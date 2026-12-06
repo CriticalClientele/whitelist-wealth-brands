@@ -1,0 +1,88 @@
+/* Motion layer. Transforms and opacity only. Runs for every visitor (reduced-motion is intentionally ignored).
+   Reveal classes (.rv) are added by motion.js only, so content is always visible if JS fails. */
+:root{--ease:cubic-bezier(.2,.7,.2,1)}
+
+/* ---- hero entrance (pure CSS, ends visible) ---- */
+@keyframes pm-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pm-fade{from{opacity:0}to{opacity:1}}
+@keyframes pm-sweep{from{background-size:0 .14em}to{background-size:100% .14em}}
+@keyframes pm-drift{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(5%,3%,0) scale(1.12)}100%{transform:translate3d(-4%,-2%,0) scale(1)}}
+.hero{position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;left:-10%;top:-30%;width:70%;height:120%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(155,135,245,.2),transparent 70%);animation:pm-drift 16s ease-in-out infinite;will-change:transform}
+.hero .wrap{position:relative;z-index:1}
+.hero .pill{animation:pm-rise .6s var(--ease) both}
+.hero h1{animation:pm-rise .7s var(--ease) .12s both}
+.hero .lead{animation:pm-rise .7s var(--ease) .3s both}
+.hero .vsl{animation:pm-rise .8s var(--ease) .45s both}
+.hero .hl{background:linear-gradient(var(--violet),var(--violet)) 0 100%/0 .14em no-repeat;
+  animation:pm-sweep .9s var(--ease) .75s forwards;padding-bottom:.04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.vsl-ph{animation:pm-fade 1.2s ease .6s both}
+
+/* ---- scroll reveal (class added by JS) ---- */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+.rv.in.settled{transition-delay:0s}
+
+/* ---- stat cards ---- */
+.stat{position:relative;overflow:hidden}
+.stat:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--violet);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease) .3s}
+.stat.in:before{transform:scaleX(1)}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---- handle cards: sweep line + number pop ---- */
+.card{position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--violet);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) calc(var(--i,0) * 90ms + 250ms)}
+.card.in:before{transform:scaleX(1)}
+.card .idx{display:inline-block;transform-origin:left center}
+@keyframes pm-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:none}}
+.card.in .idx{animation:pm-pop .6s var(--ease) calc(var(--i,0) * 90ms + 200ms) both}
+
+/* ---- hover lift (pointer devices only) ---- */
+@media (hover:hover){
+  .card,.stat,.fit-col{transition:opacity .6s var(--ease),transform .25s var(--ease),border-color .25s,box-shadow .25s}
+  .card.in:hover,.stat.in:hover,.fit-col.in:hover{transform:translateY(-4px);border-color:rgba(155,135,245,.55);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(155,135,245,.12)}
+  .btn{transition:background .15s,transform .2s var(--ease),border-color .15s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(155,135,245,.3)}
+  .btn:active{transform:translateY(1px);box-shadow:none}
+  .btn-ghost:hover{box-shadow:none}
+}
+.chk,.rad{transition:border-color .2s,background-color .2s}
+
+/* ---- two-step review band ---- */
+.review-viz{display:flex;align-items:center;margin-top:30px;max-width:420px}
+.review-viz .node{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:2px solid #5B49C2;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .4s,border-color .4s}
+.review-viz .node svg{width:26px;height:26px}
+.review-viz .node path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .5s var(--ease)}
+.review-viz .bar{flex:1 1 auto;height:3px;background:rgba(11,10,8,.14);position:relative;overflow:hidden;border-radius:3px}
+.review-viz .bar i{position:absolute;inset:0;background:#5B49C2;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.review-viz.in .n1{background:#5B49C2;transition-delay:.2s}
+.review-viz.in .n1 path{stroke-dashoffset:0;transition-delay:.45s}
+.review-viz.in .bar i{transform:scaleX(1);transition-delay:.9s}
+.review-viz.in .n2{background:#5B49C2;transition-delay:1.55s}
+.review-viz.in .n2 path{stroke-dashoffset:0;transition-delay:1.8s}
+
+/* ---- how it works: connecting progress line ---- */
+.steps{position:relative}
+.steps .line{position:absolute;left:21px;width:2px;background:var(--line);pointer-events:none;z-index:0;border-radius:2px}
+.steps .line i{position:absolute;inset:0;background:var(--violet);transform:scaleY(0);transform-origin:top;border-radius:2px;will-change:transform}
+.steps .sn{position:relative;z-index:1;background:var(--bg);transition:background .35s,color .35s,box-shadow .35s,transform .35s var(--ease)}
+.steps li.on .sn{background:var(--violet);color:#0B0A08;box-shadow:0 0 0 6px rgba(155,135,245,.18);transform:scale(1.06)}
+.steps li{border-top-color:var(--line)}
+.steps li.rv{transition-delay:0s}
+
+/* ---- FAQ open ---- */
+@keyframes pm-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.faq details[open] p{animation:pm-open .35s var(--ease)}
+.faq summary:after{transition:transform .25s var(--ease)}
+.faq details[open] summary:after{transform:translateY(-50%) rotate(180deg)}
+
+/* ---- form: step transitions + progress easing ---- */
+.prog-bar span{transition:width .6s var(--ease)}
+@keyframes pm-step{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes pm-step-back{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.step.pm-in{animation:pm-step .45s var(--ease)}
+.step.pm-in.back{animation-name:pm-step-back}
+.result.pm-in{animation:pm-rise .6s var(--ease)}
+.prog-label{transition:opacity .2s}
+.field.pm-shown{animation:pm-open .35s var(--ease)}

@@ -194,7 +194,7 @@ select option{background:#16140F;color:var(--cream)}
   .logo img{height:36px}
   .btn-sm{font-size:16px;padding:10px 22px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* full legal pages (terms.html, privacy.html) */
 .legal-body h1{margin-bottom:10px}

@@ -2,7 +2,7 @@
 window.PB_CONFIG = {
   // Calendly event-type link for the brand call (Aiden's), e.g. https://calendly.com/USERNAME/whitelist-wealth-brand-call
   // Empty = the qualified screen shows the "[CALENDLY: Aiden]" placeholder box.
-  CALENDLY_URL: "",
+  CALENDLY_URL: "https://calendly.com/aiden-maselli/whitelist-wealth-x-brand-partnership",
 
   // VSL embed URL (YouTube / Vimeo / Wistia / Loom *embed* URL). Empty = "[VSL]" placeholder box.
   VSL_EMBED_URL: "",

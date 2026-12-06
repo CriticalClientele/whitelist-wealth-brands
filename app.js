@@ -1,4 +1,4 @@
-/* Whitelist Wealth brands application page. Everything runs in the browser; nothing is sent anywhere. */
+/* Whitelist Wealth brands application page. */
 
 /* ---------- Qualification ---------- */
 /* Returns {score, result, reasons}. */
@@ -51,10 +51,38 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
   /* ---- config-driven bits ---- */
   document.querySelectorAll("a[data-link=terms]").forEach(function (a) { a.href = C.TERMS_URL || "#"; });
   document.querySelectorAll("a[data-link=privacy]").forEach(function (a) { a.href = C.PRIVACY_URL || "#"; });
-  document.querySelectorAll("a.js-trybe").forEach(function (a) { if (C.TRYBE_URL) a.href = C.TRYBE_URL; });
-  var cl = $("contact-link");
-  if (C.CONTACT_EMAIL) { cl.textContent = "Contact " + C.CONTACT_EMAIL; cl.href = "mailto:" + C.CONTACT_EMAIL; }
-  else cl.addEventListener("click", function (e) { e.preventDefault(); });
+
+  /* ---- capture (Apps Script -> Google Sheet). Empty CAPTURE_URL = off; everything else works as before ---- */
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+  }
+  function send(obj) {
+    if (!C.CAPTURE_URL) return Promise.resolve();
+    var body = JSON.stringify(obj);
+    return fetch(C.CAPTURE_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: body, keepalive: true })
+      .catch(function () { try { localStorage.setItem("pb_pending", body); } catch (e) {} });
+  }
+  function resendPending() {
+    if (!C.CAPTURE_URL) return;
+    var p = null; try { p = localStorage.getItem("pb_pending"); } catch (e) {}
+    if (!p) return;
+    fetch(C.CAPTURE_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: p, keepalive: true })
+      .then(function () { try { localStorage.removeItem("pb_pending"); } catch (e) {} }, function () {});
+  }
+  /* first-touch source, kept for the visit */
+  function source() {
+    var s = load("pb_src");
+    if (s) { try { return JSON.parse(s); } catch (e) {} }
+    var o = {}, q = new URLSearchParams(location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { o[k] = q.get(k) || ""; });
+    o.referrer = document.referrer || ""; o.landing_url = location.origin + location.pathname;   /* no query string */
+    save("pb_src", JSON.stringify(o));
+    return o;
+  }
+  source();
+  resendPending();
 
   /* ---- VSL: iframe when VSL_EMBED_URL is set, else the [VSL] placeholder box stays ---- */
   var vslUrl = (C.VSL_EMBED_URL || "").trim();
@@ -82,7 +110,6 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     Object.keys(VIEWS).forEach(function (k) { $(VIEWS[k]).classList.toggle("hidden", k !== kind); });
     document.querySelectorAll(".js-first").forEach(function (el) { el.textContent = a.first_name || "there"; });
     document.querySelectorAll(".js-brand").forEach(function (el) { el.textContent = a.brand_name || "your brand"; });
-    document.querySelectorAll(".js-email").forEach(function (el) { el.textContent = a.email || "[email]"; });
     if (kind === "qualified") setupCalendar(a);
     toFunnel();   /* the result renders in place of the form, inside the funnel section */
   }
@@ -108,13 +135,25 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     if (!url) { ph.hidden = false; box.hidden = true; openBtn.hidden = true; return; }
     var full_name = ((a.first_name || "") + " " + (a.last_name || "")).trim();
     var p = new URLSearchParams({ name: full_name, first_name: a.first_name || "", last_name: a.last_name || "", email: a.email || "", hide_gdpr_banner: "1" });
+    /* Calendly invitee questions by position: 1 Application ID, 2 Brand and website, 3 Application summary */
+    p.set("a1", load("pb_app_id") || "");
+    p.set("a2", [a.brand_name, a.website].filter(Boolean).join(" | ").slice(0, 240));
+    p.set("a3", (a.summary || "").slice(0, 240));
     var full = url + (url.indexOf("?") > -1 ? "&" : "?") + p.toString();
     ph.hidden = true;
     box.hidden = false;
     box.setAttribute("data-url", full);
     box.style.minWidth = "320px"; box.style.height = "760px";
     openBtn.href = full; openBtn.hidden = false;   /* always offered as a second option (ad blockers, in-app browsers) */
-    function init() { if (window.Calendly && !box.getAttribute("data-init")) { box.setAttribute("data-init", "1"); box.innerHTML = ""; window.Calendly.initInlineWidget({ url: full, parentElement: box }); } }
+    function init() {
+      if (window.Calendly && !box.getAttribute("data-init")) {
+        box.setAttribute("data-init", "1"); box.innerHTML = ""; window.Calendly.initInlineWidget({ url: full, parentElement: box });
+        var tries = 0, t = setInterval(function () {
+          var fr = box.querySelector("iframe");
+          if (fr) { fr.title = "Whitelist Wealth brand call"; clearInterval(t); } else if (++tries > 20) clearInterval(t);
+        }, 300);
+      }
+    }
     if (window.Calendly) { init(); return; }
     var s = document.createElement("script");
     s.id = "pb-embed-js"; s.src = "https://assets.calendly.com/assets/external/widget.js"; s.async = true; s.onload = init;
@@ -181,6 +220,25 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && step < 3) { e.preventDefault(); if (validateStep(step)) setStep(step + 1); }
   });
 
+  /* every named input, arrays for checkbox groups; honeypot and consent handled apart */
+  function allFields() {
+    var o = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name || el.name === "nickname_hp" || el.name === "consent") return;
+      if (el.type === "checkbox") { o[el.name] = o[el.name] || []; if (el.checked) o[el.name].push(el.value); }
+      else if (el.type === "radio") { if (el.checked) o[el.name] = el.value; }
+      else o[el.name] = el.value.trim();
+    });
+    return o;
+  }
+  function optText(id) { var s = $(id); return s && s.selectedIndex > -1 ? s.options[s.selectedIndex].text : ""; }
+  /* short summary for the Calendly booking form: result label + four ranges only. Never the score, never free text. */
+  function summary(result) {
+    return [result === "qualified" ? "qualified" : "under review",
+      "rev " + optText("revenue_band"), "ads " + optText("ad_spend_band"),
+      "budget " + optText("budget_band"), "start " + (form.start_timeline.value || "").replace(/_/g, " ")].join(" | ");
+  }
+
   function checked(name) { return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (b) { return b.value; }); }
   /* collect answers as a plain object for qualify() */
   function answers() {
@@ -216,20 +274,52 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     var a = answers();
     var q = qualify(a);
     var brandName = form.brand_name.value.trim();
+    var website = form.website.value.trim();
+    /* REVIEW_GOES_TO_CALENDAR: borderline brands see the calendar too (team decides on the call) */
+    var shown = (q.result === "review" && C.REVIEW_GOES_TO_CALENDAR) ? "qualified" : q.result;
+    var appId = load("pb_app_id") || uuid(); save("pb_app_id", appId);   /* reused in-session so a resubmit updates the same row */
+
+    var fields = allFields();
+    fields.email = email;
+    var src = source();
+    Object.keys(src).forEach(function (k) { fields[k] = src[k]; });
+    fields.result = q.result; fields.score = q.score; fields.reasons = q.reasons;
+    fields.shown_screen = shown;
+    fields.consent = form.consent.checked;
+    fields.consent_text = $("consent-text").textContent.replace(/\s*\*\s*$/, "").trim();
+    fields.consent_version = C.CONSENT_VERSION; fields.privacy_version = C.PRIVACY_VERSION; fields.terms_version = C.TERMS_VERSION;
+    fields.user_agent = navigator.userAgent;
+    fields.tz = (window.Intl && Intl.DateTimeFormat().resolvedOptions().timeZone) || "";
+    fields.client_submitted_at = new Date().toISOString();
+    send({ type: "application", token: C.CAPTURE_TOKEN, app_id: appId, fields: fields });   /* never blocks the result screen */
 
     function done() {
-      save("pb_answers", JSON.stringify({ first_name: first, last_name: last, email: email, phone: phone.value.trim(), brand_name: brandName }));
-      /* REVIEW_GOES_TO_CALENDAR: no capture automation for unbooked applicants, so borderline brands book too (team DQs on the call) */
-      var shown = (q.result === "review" && C.REVIEW_GOES_TO_CALENDAR) ? "qualified" : q.result;
+      save("pb_answers", JSON.stringify({ first_name: first, last_name: last, email: email, phone: phone.value.trim(), brand_name: brandName, website: website, summary: summary(q.result) }));
       save("pb_result", shown);
       btn.disabled = false; btn.textContent = "Submit application";
       location.hash = HASH[shown];
       route();
     }
 
-    /* nothing is sent anywhere; the result screen is chosen in the browser */
     btn.disabled = true; btn.textContent = "Checking your answers...";
     setTimeout(done, 400);
+  });
+
+  /* ---- booking made in the Calendly embed: record it, then go to the thank-you page (no query string) ---- */
+  var redirected = false;
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://calendly.com") return;
+    var d = e.data;
+    if (!d || d.event !== "calendly.event_scheduled" || redirected) return;
+    redirected = true;
+    var pl = d.payload || {};
+    var stored = readStored() || {};
+    var go = function () { location.href = C.THANK_YOU_PATH || "/thank-you"; };
+    resendPending();
+    send({ type: "booking", token: C.CAPTURE_TOKEN, app_id: load("pb_app_id") || "", email: stored.email || "",
+           calendly_event_uri: (pl.event && pl.event.uri) || "", calendly_invitee_uri: (pl.invitee && pl.invitee.uri) || "" })
+      .then(go, go);
+    setTimeout(go, 1500);   /* never trap the brand if the network is slow */
   });
 
   /* test hook for the preview: window.__pbQualify(answers) */

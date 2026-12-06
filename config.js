@@ -1,26 +1,36 @@
-/* Page settings. Fill these in; nothing else needs editing.
-   Empty string = placeholder stays visible. */
+/* Page settings. Empty string = placeholder stays visible / feature off. */
 window.PB_CONFIG = {
-  // Calendly scheduling link for the brand call (Aiden's), e.g. https://calendly.com/USERNAME/brand-call
+  // Calendly event-type link for the brand call (Aiden's), e.g. https://calendly.com/USERNAME/whitelist-wealth-brand-call
   // Empty = the qualified screen shows the "[CALENDLY: Aiden]" placeholder box.
-  // Name and email from the application are passed to Calendly as URL parameters.
   CALENDLY_URL: "",
 
-  // VSL embed URL (YouTube / Vimeo / Wistia / Loom *embed* URL, e.g. https://www.youtube.com/embed/VIDEO_ID).
-  // Empty = a dark 16:9 box showing "[VSL]" (preview only).
+  // VSL embed URL (YouTube / Vimeo / Wistia / Loom *embed* URL). Empty = "[VSL]" placeholder box.
   VSL_EMBED_URL: "",
 
-  // Self-serve Trybe referral link (shown on the not-a-fit screen next to the referral disclosure)
-  // COPY PENDING: confirm this code belongs to Austin / Whitelist Wealth. If not, remove the link and the credit sentences.
-  TRYBE_URL: "https://jointrybe.com/r/RC47J94H",
+  // Thank-you page video embed URL. Empty = "[THANK-YOU VSL]" placeholder box.
+  THANKYOU_VSL_URL: "",
 
-  // Contact email (footer).
+  // Plain Trybe link, no referral code.
+  TRYBE_URL: "https://jointrybe.com",
+
   CONTACT_EMAIL: "Austin@inspiredwithaustin.net",
 
-  // Legal links
   TERMS_URL: "/terms",
   PRIVACY_URL: "/privacy",
 
   // true = borderline applicants see the calendar too.
-  REVIEW_GOES_TO_CALENDAR: true
+  REVIEW_GOES_TO_CALENDAR: true,
+
+  // Application capture (Apps Script web app URL ending /exec). Empty = capture off.
+  // The page text says applications are saved: CAPTURE_URL and the v2 consent text must go live together.
+  CAPTURE_URL: "",
+  // Same value as PUBLIC_TOKEN in Code.gs. Public by design; it only stops drive-by posts.
+  CAPTURE_TOKEN: "",
+
+  // Bump CONSENT_VERSION whenever the consent sentence changes; PRIVACY_VERSION / TERMS_VERSION = "Last updated" date on those pages.
+  CONSENT_VERSION: "consent-brands-ww-v2",
+  PRIVACY_VERSION: "2026-12-05",
+  TERMS_VERSION: "2026-12-05",
+
+  THANK_YOU_PATH: "/thank-you"
 };

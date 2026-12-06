@@ -9,7 +9,6 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Whitelist Wealth. Creator agency on Trybe">
 <meta property="og:description" content="Vetted creators, scripts written for your product, and every video reviewed before it reaches you. Apply to book a call.">
-<!-- COPY PENDING: og:image must be an absolute URL once the new domain exists -->
 <meta property="og:image" content="/assets/og-image.png">
 <meta name="theme-color" content="#0B0A08">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -20,7 +19,6 @@
 </head>
 <body data-page="brands">
 
-<!-- COPY PENDING: header button uses the short form "Apply to work with us" (copy file option A2/D10) so it fits on a phone -->
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="/" aria-label="Whitelist Wealth"><img src="assets/ww-logo.svg" alt="Whitelist Wealth" width="720" height="116"></a>
@@ -30,7 +28,6 @@
 
 <main id="main">
 
-<!-- ================= HERO + VSL ================= -->
 <section class="hero">
   <div class="wrap">
     <p class="pill">CREATOR AGENCY ON TRYBE</p>
@@ -40,7 +37,6 @@
   </div>
 </section>
 
-<!-- ================= FUNNEL: application -> result (booking / not a fit), all in place ================= -->
 <section class="funnel" id="apply">
   <div id="view-form">
     <div class="wrap narrow">
@@ -57,21 +53,20 @@
           <div class="prog-bar"><span id="prog-fill"></span></div>
           <ol class="prog-dots" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
         </div>
-  
+
         <form id="apply-form" novalidate autocomplete="on">
           <div class="hp" aria-hidden="true"><label>Leave blank <input type="text" name="nickname_hp" tabindex="-1" autocomplete="off"></label></div>
-  
-          <!-- STEP 1 -->
+
           <fieldset class="step" data-step="1">
             <legend>Who are we talking to?</legend>
             <p class="intro">About 3 minutes. Your answers tell us if we can help before we get on a call.</p>
-  
+
             <div class="row2">
               <div class="field"><label for="first_name">First name <b>*</b></label><input id="first_name" name="first_name" type="text" autocomplete="given-name" required></div>
               <div class="field"><label for="last_name">Last name <b>*</b></label><input id="last_name" name="last_name" type="text" autocomplete="family-name" required></div>
             </div>
             <div class="field"><label for="email">Work email <b>*</b></label><input id="email" name="email" type="email" autocomplete="email" required><p class="help">Your call confirmation goes here when you book a time.</p></div>
-            <div class="field"><label for="phone">Mobile phone <b>*</b></label><input id="phone" name="phone" type="tel" autocomplete="tel" required><p class="help">Our team may call you about your application or your call.</p></div>
+            <div class="field"><label for="phone">Phone <b>*</b></label><input id="phone" name="phone" type="tel" autocomplete="tel" required><p class="help">Our team may call you about your application or your call.</p></div>
             <div class="field"><label for="brand_name">Brand name <b>*</b></label><input id="brand_name" name="brand_name" type="text" autocomplete="organization" required></div>
             <div class="field"><label for="website">Website <b>*</b></label><input id="website" name="website" type="url" inputmode="url" autocomplete="url" required><p class="help">Your store, Amazon listing or TikTok Shop link.</p></div>
             <div class="field"><label for="role">Your role <b>*</b></label>
@@ -88,11 +83,10 @@
             </div>
             <div class="btns"><button type="button" class="btn btn-lg next">Next</button></div>
           </fieldset>
-  
-          <!-- STEP 2 -->
+
           <fieldset class="step hidden" data-step="2">
             <legend>Tell us about the business.</legend>
-  
+
             <div class="field group" data-group="sales_channels"><span class="q">Where do you sell? <b>*</b></span><p class="help">Pick all that apply.</p>
               <div class="opts">
                 <label class="chk"><input type="checkbox" name="sales_channels" value="shopify_dtc" required><span>Shopify or own site (DTC)</span></label>
@@ -102,7 +96,7 @@
                 <label class="chk"><input type="checkbox" name="sales_channels" value="other" required><span>Other</span></label>
               </div>
             </div>
-  
+
             <div class="field"><label for="category">Product category <b>*</b></label>
               <select id="category" name="category" required>
                 <option value="" selected></option>
@@ -119,7 +113,7 @@
               </select>
             </div>
             <div class="field hidden" id="category-other-wrap"><label for="category_other" class="sr">Tell us the category</label><input id="category_other" name="category_other" type="text" placeholder="Tell us the category"></div>
-  
+
             <div class="field"><label for="revenue_band">Monthly revenue <b>*</b></label>
               <select id="revenue_band" name="revenue_band" required>
                 <option value="" selected></option>
@@ -131,7 +125,7 @@
               </select>
               <p class="help">A rough range is fine.</p>
             </div>
-  
+
             <div class="field"><label for="ad_spend_band">Monthly paid social ad spend <b>*</b></label>
               <select id="ad_spend_band" name="ad_spend_band" required>
                 <option value="" selected></option>
@@ -143,7 +137,7 @@
               </select>
               <p class="help">Meta, TikTok and similar, combined.</p>
             </div>
-  
+
             <div class="field group" data-group="on_trybe"><span class="q">Are you on Trybe already? <b>*</b></span>
               <div class="opts">
                 <label class="rad"><input type="radio" name="on_trybe" value="yes" required><span>Yes, we have a Trybe account</span></label>
@@ -152,14 +146,13 @@
               </div>
               <p class="help hidden" id="trybe-help">Trybe is the platform where brands run creator programs. We'll explain on the call.</p>
             </div>
-  
+
             <div class="btns"><button type="button" class="btn btn-ghost back">Back</button><button type="button" class="btn btn-lg next">Next</button></div>
           </fieldset>
-  
-          <!-- STEP 3 -->
+
           <fieldset class="step hidden" data-step="3">
             <legend>What would you want from us?</legend>
-  
+
             <div class="field group" data-group="wants"><span class="q">What are you looking for? <b>*</b></span><p class="help">Pick all that apply.</p>
               <div class="opts">
                 <label class="chk"><input type="checkbox" name="wants" value="ugc_ads" required><span>UGC for ads</span></label>
@@ -168,7 +161,7 @@
                 <label class="chk"><input type="checkbox" name="wants" value="tiktok_affiliate" required><span>TikTok Shop affiliate content</span></label>
               </div>
             </div>
-  
+
             <div class="field"><label for="videos_per_month">Videos per month <b>*</b></label>
               <select id="videos_per_month" name="videos_per_month" required>
                 <option value="" selected></option>
@@ -181,7 +174,7 @@
               </select>
               <p class="help">Your best estimate.</p>
             </div>
-  
+
             <div class="field"><label for="budget_band">Monthly creator and content budget <b>*</b></label>
               <select id="budget_band" name="budget_band" required>
                 <option value="" selected></option>
@@ -194,7 +187,7 @@
               </select>
               <p class="help">What you could put toward creators and content each month. This is not a quote.</p>
             </div>
-  
+
             <div class="field group" data-group="ships_samples_us"><span class="q">Can you ship free product samples to US creators? <b>*</b></span>
               <div class="opts">
                 <label class="rad"><input type="radio" name="ships_samples_us" value="yes" required><span>Yes</span></label>
@@ -202,7 +195,7 @@
                 <label class="rad"><input type="radio" name="ships_samples_us" value="no" required><span>No, or our product is digital</span></label>
               </div>
             </div>
-  
+
             <div class="field group" data-group="start_timeline"><span class="q">When do you want to start? <b>*</b></span>
               <div class="opts">
                 <label class="rad"><input type="radio" name="start_timeline" value="now" required><span>As soon as possible</span></label>
@@ -211,7 +204,7 @@
                 <label class="rad"><input type="radio" name="start_timeline" value="researching" required><span>Just exploring</span></label>
               </div>
             </div>
-  
+
             <div class="field"><label for="heard_from">How did you hear about us? <b>*</b></label>
               <select id="heard_from" name="heard_from" required>
                 <option value="" selected></option>
@@ -224,73 +217,71 @@
                 <option value="other">Other</option>
               </select>
             </div>
-  
+
             <div class="field"><label for="notes">Anything else we should know? (optional)</label><textarea id="notes" name="notes" rows="4" placeholder="Products you want to push, creators you already like, deadlines."></textarea></div>
-  
-            <div class="field check"><label class="chk"><input type="checkbox" id="consent" name="consent" required><span id="consent-text">I agree that Whitelist Wealth can email me, and call me at the number I gave, about my application, and handle my information as described in the Privacy Policy. <b>*</b></span></label>
+
+            <div class="field check"><label class="chk"><input type="checkbox" id="consent" name="consent" required><span id="consent-text">I agree that Whitelist Wealth can save my application, email me, and call me at the number I gave, about my application, and handle my information as described in the Privacy Policy. <b>*</b></span></label>
               <p class="help">See our <a data-link="privacy" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a data-link="terms" href="/terms" target="_blank" rel="noopener">Terms</a>.</p>
             </div>
-  
+
             <p class="form-error hidden" id="form-error" role="alert"></p>
             <div class="btns"><button type="button" class="btn btn-ghost back">Back</button><button type="submit" class="btn btn-lg" id="submit-btn">Submit application</button></div>
+            <p class="help">We save your answers to review your application, whether or not you book a call. See the <a data-link="privacy" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
           </fieldset>
         </form>
       </div>
     </div>
   </div>
 
-<!-- ================= RESULT: QUALIFIED ================= -->
 <section class="result hidden" id="view-qualified" aria-live="polite">
   <div class="wrap narrow">
     <h2>Pick a time for your call.</h2>
-    <p class="lead sm">Thanks, <span class="js-first">there</span>. Choose a time below for a call with our team. We'll go through your product, how many videos you need and what getting started looks like.</p>
+    <p class="lead sm">Thanks, <span class="js-first">there</span>. Choose a time below for a call. The call is run by Critical Clientele's team for Whitelist Wealth. We'll go through your product, how many videos you need and what getting started looks like.</p>
     <div class="cal" id="cal">
       <div class="cal-ph" id="cal-ph">[CALENDLY: Aiden]</div>
       <div id="cal-embed" class="calendly-inline-widget" hidden></div>
     </div>
-    <div class="cal-alt"><a class="btn btn-ghost" id="cal-open" href="#" target="_blank" rel="noopener" hidden>Open the booking page</a></div>
+    <div class="cal-alt"><a class="btn btn-ghost" id="cal-open" href="#" target="_blank" rel="noopener noreferrer" hidden>Open the booking page</a></div>
     <p class="muted">Can't find a time that works? Email us at <a href="mailto:Austin@inspiredwithaustin.net">Austin@inspiredwithaustin.net</a> and we'll sort it out.</p>
     <ul class="expect">
       <li>The call is 30 to 45 minutes.</li>
+      <li>You'll get a confirmation and reminders by email.</li>
       <li>Have your best-selling product and your current ad creative handy.</li>
       <li>You don't need to set up anything on Trybe before the call.</li>
+      <li>The team may record the call and take AI notes. We'll ask you at the start, and you can say no.</li>
+      <li>To save you typing, we filled in your name, email, and a short summary of your application on the booking form. You can change them there.</li>
     </ul>
   </div>
 </section>
 
-<!-- ================= RESULT: REVIEW ================= -->
 <section class="result hidden" id="view-review" aria-live="polite">
   <div class="wrap narrow">
-    <h2>Thanks, we're reviewing your application.</h2>
-    <p class="lead sm">We read every application. We'll email you at <span class="js-email">[email]</span> within 1 business day, either with a link to book a call or with a short note about next steps.</p>
-    <p class="muted">Nothing else you need to do right now. If you want to add detail, reply to the email we send.</p>
+    <h2>Thanks for your interest.</h2>
+    <p class="lead sm">Thanks for your interest. Your application is saved and our team can see it. If you want to add anything or ask a question, email us at Austin@inspiredwithaustin.net with your brand name and website.</p>
     <p><a class="link-quiet" href="/">Back to home</a></p>
   </div>
 </section>
 
-<!-- COPY PENDING: Trybe referral link ownership unconfirmed -->
-<!-- ================= RESULT: NOT A FIT ================= -->
 <section class="result hidden" id="view-not-fit" aria-live="polite">
   <div class="wrap narrow">
     <h2>Not quite the right time, but thank you.</h2>
     <p class="lead sm">Thanks for applying, <span class="js-first">there</span>. Based on your answers, we're not the right match for <span class="js-brand">your brand</span> yet. Our program works best for brands already running paid social with a monthly content budget, and we'd rather tell you that now than waste your time.</p>
     <div class="note-card">
-      <p>If you want to start on your own, you can set up a creator program directly on Trybe: <a class="js-trybe" href="https://jointrybe.com/r/RC47J94H" target="_blank" rel="noopener sponsored">jointrybe.com/r/RC47J94H</a>. This is a referral link. If you join through it, Whitelist Wealth may receive a credit from Trybe.</p>
-      <a class="btn js-trybe" href="https://jointrybe.com/r/RC47J94H" target="_blank" rel="noopener sponsored">Visit Trybe (referral link)</a>
+      <p>If you want to start on your own, you can set up a creator program directly on Trybe at <a href="https://jointrybe.com" target="_blank" rel="noopener noreferrer">jointrybe.com</a>. We do not receive anything if you do.</p>
     </div>
     <p>When your ad spend and content budget grow, apply again. We'd be glad to hear from you.</p>
+    <p class="muted">We saved your application. If you'd like it deleted, email Austin@inspiredwithaustin.net.</p>
     <p><a class="link-quiet" href="/">Back to home</a></p>
   </div>
 </section>
 </section>
 
-<!-- COPY PENDING: Ravine relationship wording must match Austin's written statement; creator card (18 / 5) kept on Caiden's confirmation that the creators are Austin's students, compliance wants "[N]" total and a dated export -->
 <section class="proof" aria-label="Results">
   <div class="wrap">
     <div class="stats">
       <div class="stat">
         <p class="num">$2.73M</p>
-        <p class="stat-l">Ravine's reported sales in November 2026. Ravine is a Trybe brand managed by Austin McCoo of Whitelist Wealth.</p>
+        <p class="stat-l">Ravine's reported sales in November 2026. Ravine is a Trybe brand that Austin McCoo of Whitelist Wealth manages.</p>
       </div>
       <div class="stat">
         <p class="num">$428K</p>
@@ -298,10 +289,19 @@
       </div>
       <div class="stat">
         <p class="num">18</p>
-        <p class="stat-l">of our creators each drove $100K+ in Trybe sales (GMV) in the last 30 days, as of December 2026. 5 drove $300K+.</p>
+        <p class="stat-l">of Whitelist Wealth's creator students each drove $100K+ in Trybe sales (GMV) in the last 30 days, as of December 2026. 5 of them drove $300K+.</p>
       </div>
     </div>
-    <p class="foot-note">Ravine's figures are reported by the brand and have not been independently verified. Ravine is managed by Austin McCoo of Whitelist Wealth. Creator figures are gross sales (GMV) on Trybe, not creator earnings, for the last 30 days as of December 2026, as reported on Trybe. These are among our strongest results and are not typical. Your results depend on your product, offer, price and ad spend, and nothing here is a guarantee.</p>
+    <p class="foot-note">Ravine's figures are reported by the brand and have not been independently verified. Ravine is a Trybe brand that Austin McCoo of Whitelist Wealth manages. Creator figures are gross sales (GMV) on Trybe, not creator earnings, by students of Whitelist Wealth's creator community, for the last 30 days as of December 2026, as reported on Trybe. They show what these students have done, not who will work on your brand. These are among our strongest results and are not typical. Your results depend on your product, offer, price and ad spend, and nothing here is a guarantee.</p>
+  </div>
+</section>
+
+<section class="sec" id="creators">
+  <div class="wrap">
+    <p class="label">WHERE OUR CREATORS COME FROM</p>
+    <h2>Most of our creators come from Austin's community.</h2>
+    <p class="lead sm">Austin McCoo also runs a paid creator community on Skool, with 1.4k members as of December 5, 2026 (shown on its public Skool page). It teaches creators to make UGC for brands on Trybe, with live coaching and creator training. Most of the creators we bring to your program come from that community. Before a creator works on your brand, we review their past work for your category.</p>
+    <p class="lead sm">The 18 creators in the numbers above are students of that community. That shows what these students have done on Trybe. It does not mean they will work on your brand. Results vary and are not guaranteed.</p>
   </div>
 </section>
 
@@ -333,7 +333,7 @@
     <p class="label">HOW IT WORKS</p>
     <h2>From application to first videos.</h2>
     <ol class="steps">
-      <li><span class="sn">1</span><div><h3>Apply and talk</h3><p>Answer a few questions. If it looks like a fit, you pick a time for a call with our team. We cover your product, volume and what it would take to get started.</p></div></li>
+      <li><span class="sn">1</span><div><h3>Apply and talk</h3><p>Answer a few questions. If it looks like a fit, you pick a time for a call. Our marketing agency, Critical Clientele, runs the call for Whitelist Wealth. We cover your product, volume and what it would take to get started.</p></div></li>
       <li><span class="sn">2</span><div><h3>Join on Trybe, lock it in</h3><p>After the call, you set up your program in your own Trybe account. Then agreement and payment, and your creative strategist builds your creative brief.</p></div></li>
       <li><span class="sn">3</span><div><h3>Creators assigned in 7 days</h3><p>Creators are typically assigned within 7 days of signing, and your creators community goes live in that window.</p></div></li>
       <li><span class="sn">4</span><div><h3>First videos</h3><p>Typically about a week after creators receive samples. We review every video before it reaches you.</p></div></li>
@@ -380,9 +380,8 @@
       <details><summary>What does it cost?</summary><p>It depends on how many videos you need each month. We go through volume and budget on the call, so you get a real number for your brand instead of a guess from a pricing table. Trybe's own fees are set by Trybe and are separate from ours.</p></details>
       <details><summary>Who owns the content and the ads?</summary><p>You run the ads from your own accounts, and your team has the final say on what runs. Usage rights for the videos are spelled out in the agreement before anything is signed.</p></details>
       <details><summary>What if I don't like a video?</summary><p>Every video is reviewed by us first, so videos that don't meet your brief are caught before they reach you. If one gets through that doesn't fit your brand, tell us. We'll send it back for a revision or pass on it. You decide what runs.</p></details>
+      <details><summary>Where do your creators come from?</summary><p>Mostly from a paid creator community that Austin McCoo runs on Skool. This page is for brands. Before a creator works on your brand, we review their past work for your category, and we cannot promise that any particular creator will work on yours.</p></details>
     </div>
-    <!-- COPY PENDING: clarity line proposed by compliance (name overlap with the creator community) -->
-    <p class="muted" style="margin-top:24px">Whitelist Wealth also runs a separate education community for creators. This page is for brands.</p>
   </div>
 </section>
 
@@ -392,12 +391,10 @@
   <div class="wrap">
     <div class="foot-top">
       <div><img class="foot-logo" src="assets/ww-logo.svg" alt="Whitelist Wealth" width="720" height="116"><p class="foot-line">Creator agency on Trybe.</p></div>
-      <nav class="foot-nav"><a data-link="privacy" href="/privacy">Privacy Policy</a><a data-link="terms" href="/terms">Terms</a><a id="contact-link" href="#">Contact us</a></nav>
+      <nav class="foot-nav"><a data-link="privacy" href="/privacy">Privacy Policy</a><a data-link="terms" href="/terms">Terms</a><a href="mailto:Austin@inspiredwithaustin.net">Contact Austin@inspiredwithaustin.net</a></nav>
     </div>
-    <!-- COPY PENDING: compliance asked for a business mailing address (not a home address), a Whitelist Wealth domain email, and an assumed-name (d/b/a) filing. Values supplied by Caiden 2026-12-05. No phone. -->
     <p class="legal-line">© 2026 Austin McCoo d/b/a Whitelist Wealth. All rights reserved. 1405 Woodbridge Pl, Tyler, TX 75703</p>
-    <!-- COPY PENDING: referral code ownership unconfirmed; if not Austin's, delete the credit sentence and the referral link -->
-    <p class="disclaimer">Whitelist Wealth is an independent creator agency. Whitelist Wealth is not owned by, sponsored by or endorsed by Trybe. Trybe, TikTok Shop, Daily Virals, Kalodata and Meta are trademarks of their owners and are named for reference only. Whitelist Wealth may receive a credit from Trybe when a brand joins through our referral link. Results vary by brand, product, offer and ad spend and are not guaranteed.</p>
+    <p class="disclaimer">Whitelist Wealth is an independent creator agency. Whitelist Wealth is not owned by, sponsored by or endorsed by Trybe. Trybe, TikTok Shop, Daily Virals, Kalodata and Meta are trademarks of their owners and are named for reference only. Results vary by brand, product, offer and ad spend and are not guaranteed.</p>
   </div>
 </footer>
 

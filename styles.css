@@ -241,3 +241,10 @@ select option{background:#16140F;color:var(--cream)}
 .foot-logo.logo-text{height:auto;font-size:30px;margin-bottom:12px}
 @media (min-width:900px){.logo.logo-text{font-size:26px}}
 .cal .calendly-inline-widget{width:100%}
+
+/* ---- thank-you page + creators block ---- */
+.ty-hero .micro{margin-top:12px}
+.ty-sec{padding:48px 0}
+.ty-note{margin-top:24px}
+.steps a,.ty-note a,.muted a{color:var(--cream);text-underline-offset:3px}
+@media (min-width:900px){.ty-sec{padding:72px 0}}

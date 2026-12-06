@@ -227,6 +227,7 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
       if (!el.name || el.name === "nickname_hp" || el.name === "consent" || el.name === "sms_consent") return;
       if (el.type === "checkbox") { o[el.name] = o[el.name] || []; if (el.checked) o[el.name].push(el.value); }
       else if (el.type === "radio") { if (el.checked) o[el.name] = el.value; }
+      else if (el.tagName === "SELECT" && el.selectedIndex > -1 && el.options[el.selectedIndex].getAttribute("data-label")) o[el.name] = el.options[el.selectedIndex].getAttribute("data-label");
       else o[el.name] = el.value.trim();
     });
     return o;

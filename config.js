@@ -22,13 +22,13 @@ window.PB_CONFIG = {
   REVIEW_GOES_TO_CALENDAR: true,
 
   // Application capture (Apps Script web app URL ending /exec). Empty = capture off.
-  // The page text says applications are saved: CAPTURE_URL and the v2 consent text must go live together.
+  // The page text says applications are saved: CAPTURE_URL and the v3 consent text must go live together.
   CAPTURE_URL: "",
   // Same value as PUBLIC_TOKEN in Code.gs. Public by design; it only stops drive-by posts.
   CAPTURE_TOKEN: "",
 
   // Bump CONSENT_VERSION whenever the consent sentence changes; PRIVACY_VERSION / TERMS_VERSION = "Last updated" date on those pages.
-  CONSENT_VERSION: "consent-brands-ww-v2",
+  CONSENT_VERSION: "consent-brands-ww-v3",
   PRIVACY_VERSION: "2026-12-05",
   TERMS_VERSION: "2026-12-05",
 

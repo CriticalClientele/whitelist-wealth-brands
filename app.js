@@ -286,7 +286,10 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     fields.result = q.result; fields.score = q.score; fields.reasons = q.reasons;
     fields.shown_screen = shown;
     fields.consent = form.consent.checked;
-    fields.sms_consent = !!(form.elements.sms_consent && form.elements.sms_consent.checked);   /* optional SMS box is not on the page yet: always false until it is added */
+    fields.sms_consent = !!(form.elements.sms_consent && form.elements.sms_consent.checked);   /* optional box: true only if the person checked it */
+    fields.sms_consent_text = ($("sms-label-text").textContent.trim() + " " + $("sms-disclosure").textContent.trim()).replace(/\s+/g, " ");
+    fields.sms_consent_version = C.CONSENT_VERSION;
+    fields.sms_consent_at = new Date().toISOString();
     fields.consent_text = $("consent-text").textContent.replace(/\s*\*\s*$/, "").trim();
     fields.consent_version = C.CONSENT_VERSION; fields.privacy_version = C.PRIVACY_VERSION; fields.terms_version = C.TERMS_VERSION;
     fields.user_agent = navigator.userAgent;

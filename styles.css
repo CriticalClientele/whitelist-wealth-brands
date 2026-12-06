@@ -248,3 +248,6 @@ select option{background:#16140F;color:var(--cream)}
 .ty-note{margin-top:24px}
 .steps a,.ty-note a,.muted a{color:var(--cream);text-underline-offset:3px}
 @media (min-width:900px){.ty-sec{padding:72px 0}}
+.sms-block{margin-top:20px;padding-top:20px;border-top:1px solid rgba(242,238,226,.18)}
+.sms-block .help{font-size:16px;line-height:1.5}
+.legal-body h2[id]{scroll-margin-top:90px}

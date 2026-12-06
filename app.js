@@ -224,7 +224,7 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
   function allFields() {
     var o = {};
     Array.prototype.forEach.call(form.elements, function (el) {
-      if (!el.name || el.name === "nickname_hp" || el.name === "consent") return;
+      if (!el.name || el.name === "nickname_hp" || el.name === "consent" || el.name === "sms_consent") return;
       if (el.type === "checkbox") { o[el.name] = o[el.name] || []; if (el.checked) o[el.name].push(el.value); }
       else if (el.type === "radio") { if (el.checked) o[el.name] = el.value; }
       else o[el.name] = el.value.trim();
@@ -286,6 +286,7 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     fields.result = q.result; fields.score = q.score; fields.reasons = q.reasons;
     fields.shown_screen = shown;
     fields.consent = form.consent.checked;
+    fields.sms_consent = !!(form.elements.sms_consent && form.elements.sms_consent.checked);   /* optional SMS box is not on the page yet: always false until it is added */
     fields.consent_text = $("consent-text").textContent.replace(/\s*\*\s*$/, "").trim();
     fields.consent_version = C.CONSENT_VERSION; fields.privacy_version = C.PRIVACY_VERSION; fields.terms_version = C.TERMS_VERSION;
     fields.user_agent = navigator.userAgent;

@@ -128,24 +128,20 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
   }
   window.addEventListener("hashchange", route);
 
-  /* cut at the last " | " boundary so a band is never split mid-word */
-  function fitSummary(s, max) {
-    if (s.length <= max) return s;
-    var cut = s.slice(0, max), i = cut.lastIndexOf(" | ");
-    return i > 0 ? cut.slice(0, i) : cut;
-  }
   /* ---- Calendly inline embed. Empty CALENDLY_URL = the "[CALENDLY: Aiden]" placeholder box stays. ---- */
   function setupCalendar(a) {
     var url = (C.CALENDLY_URL || "").trim();
     var ph = $("cal-ph"), box = $("cal-embed"), openBtn = $("cal-open");
     if (!url) { ph.hidden = false; box.hidden = true; openBtn.hidden = true; return; }
     var full_name = ((a.first_name || "") + " " + (a.last_name || "")).trim();
-    var p = new URLSearchParams({ name: full_name, first_name: a.first_name || "", last_name: a.last_name || "", email: a.email || "", hide_gdpr_banner: "1" });
-    /* Calendly invitee questions by position: 1 Application ID, 2 Brand and website, 3 Application summary */
-    p.set("a1", load("pb_app_id") || "");
-    p.set("a2", [a.brand_name, a.website].filter(Boolean).join(" | ").slice(0, 240));
-    p.set("a3", fitSummary(a.summary || "", 240));
-    var full = url + (url.indexOf("?") > -1 ? "&" : "?") + p.toString();
+    /* Calendly reads "+" literally, so encode with %20 (encodeURIComponent), never URLSearchParams.
+       The event has one invitee question (a1, "anything that will help prepare"): prefill brand + website.
+       The booking is matched to the application by app_id in the page's own booking message, not via Calendly. */
+    var params = { name: full_name, email: a.email || "", hide_gdpr_banner: "1",
+                   a1: [a.brand_name, a.website].filter(Boolean).join(" | ").slice(0, 240) };
+    var qs = Object.keys(params).filter(function (k) { return params[k]; })
+      .map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+    var full = url + (url.indexOf("?") > -1 ? "&" : "?") + qs;
     ph.hidden = true;
     box.hidden = false;
     box.setAttribute("data-url", full);

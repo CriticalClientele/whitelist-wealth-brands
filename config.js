@@ -23,7 +23,7 @@ window.PB_CONFIG = {
 
   // Application capture (Apps Script web app URL ending /exec). Empty = capture off.
   // The page text says applications are saved: CAPTURE_URL and the v3 consent text must go live together.
-  CAPTURE_URL: "",
+  CAPTURE_URL: "https://script.google.com/macros/s/AKfycbydY0cW09s6H7L0o8I5Eo1H4s6Dqlem6rOfphZzPtLckYbmyQ37pjud2086KUVgt9QG/exec",
   // Same value as PUBLIC_TOKEN in Code.gs. Public by design; it only stops drive-by posts.
   CAPTURE_TOKEN: "w48dijFrpqBDNSPgqGWyIQ2lKQ0gjyZS",
 

@@ -4,10 +4,10 @@
 /* Returns {score, result, reasons}. */
 var QUAL = { QUALIFIED_MIN: 9, NOT_FIT_BELOW: 5 };
 var PTS = {
-  revenue_band:     { under_10k: 0, "10k_50k": 1, "50k_250k": 3, "250k_1m": 4, "1m_plus": 5 },
-  ad_spend_band:    { none: 0, under_5k: 1, "5k_20k": 3, "20k_100k": 4, "100k_plus": 5 },
-  budget_band:      { under_1k: 0, "1k_3k": 1, "3k_10k": 3, "10k_plus": 4 },
-  videos_per_month: { under_10: 0, "10_30": 1, "30_100": 2, "100_plus": 3 },
+  revenue_band:     { under_10k: 0, "10k_50k": 1, "50k_250k": 3, "250k_1m": 4, "1m_5m": 5, "5m_20m": 5, "20m_plus": 5 },
+  ad_spend_band:    { none: 0, under_5k: 1, "5k_20k": 3, "20k_100k": 4, "100k_500k": 5, "500k_1m": 5, "1m_5m": 5, "5m_plus": 5 },
+  budget_band:      { under_1k: 0, "1k_3k": 1, "3k_10k": 3, "10k_25k": 4, "25k_100k": 4, "100k_500k": 4, "500k_plus": 4, not_sure: 0 },
+  videos_per_month: { "1_15": 0, "16_50": 1, "51_150": 2, "151_500": 3, "501_2000": 3, "2000_plus": 3, not_sure: 0 },
   start_timeline:   { now: 3, "30_days": 2, "90_days": 0, researching: 0 },
   on_trybe:         { yes: 2, unsure: 1, no: 0 },
   role:             { founder_owner: 1, marketing_lead: 1, creative_strategist: 1, agency: 0, other: 0 }
@@ -26,8 +26,8 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
   if (reasons.length) return { score: score, result: "not_fit", reasons: reasons.join("|") };
 
   /* 2. qualified gates */
-  var money = ["5k_20k", "20k_100k", "100k_plus"].indexOf(a.ad_spend_band) > -1 ||
-              ["50k_250k", "250k_1m", "1m_plus"].indexOf(a.revenue_band) > -1;
+  var money = ["5k_20k", "20k_100k", "100k_500k", "500k_1m", "1m_5m", "5m_plus"].indexOf(a.ad_spend_band) > -1 ||
+              ["50k_250k", "250k_1m", "1m_5m", "5m_20m", "20m_plus"].indexOf(a.revenue_band) > -1;
   var soon = a.start_timeline === "now" || a.start_timeline === "30_days";
   var owner = a.role === "founder_owner" || a.role === "marketing_lead";
   if (a.ships_samples_us === "yes" && soon && money && owner && score >= QUAL.QUALIFIED_MIN)
@@ -128,6 +128,12 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
   }
   window.addEventListener("hashchange", route);
 
+  /* cut at the last " | " boundary so a band is never split mid-word */
+  function fitSummary(s, max) {
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max), i = cut.lastIndexOf(" | ");
+    return i > 0 ? cut.slice(0, i) : cut;
+  }
   /* ---- Calendly inline embed. Empty CALENDLY_URL = the "[CALENDLY: Aiden]" placeholder box stays. ---- */
   function setupCalendar(a) {
     var url = (C.CALENDLY_URL || "").trim();
@@ -138,7 +144,7 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     /* Calendly invitee questions by position: 1 Application ID, 2 Brand and website, 3 Application summary */
     p.set("a1", load("pb_app_id") || "");
     p.set("a2", [a.brand_name, a.website].filter(Boolean).join(" | ").slice(0, 240));
-    p.set("a3", (a.summary || "").slice(0, 240));
+    p.set("a3", fitSummary(a.summary || "", 240));
     var full = url + (url.indexOf("?") > -1 ? "&" : "?") + p.toString();
     ph.hidden = true;
     box.hidden = false;
@@ -227,7 +233,6 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
       if (!el.name || el.name === "nickname_hp" || el.name === "consent" || el.name === "sms_consent") return;
       if (el.type === "checkbox") { o[el.name] = o[el.name] || []; if (el.checked) o[el.name].push(el.value); }
       else if (el.type === "radio") { if (el.checked) o[el.name] = el.value; }
-      else if (el.tagName === "SELECT" && el.selectedIndex > -1 && el.options[el.selectedIndex].getAttribute("data-label")) o[el.name] = el.options[el.selectedIndex].getAttribute("data-label");
       else o[el.name] = el.value.trim();
     });
     return o;

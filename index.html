@@ -121,7 +121,9 @@
                 <option value="10k_50k">$10K to $50K</option>
                 <option value="50k_250k">$50K to $250K</option>
                 <option value="250k_1m">$250K to $1M</option>
-                <option value="1m_plus">$1M+</option>
+                <option value="1m_5m">$1M to $5M</option>
+                <option value="5m_20m">$5M to $20M</option>
+                <option value="20m_plus">$20M+</option>
               </select>
               <p class="help">A rough range is fine.</p>
             </div>
@@ -133,7 +135,10 @@
                 <option value="under_5k">Under $5K</option>
                 <option value="5k_20k">$5K to $20K</option>
                 <option value="20k_100k">$20K to $100K</option>
-                <option value="100k_plus">$100K+</option>
+                <option value="100k_500k">$100K to $500K</option>
+                <option value="500k_1m">$500K to $1M</option>
+                <option value="1m_5m">$1M to $5M</option>
+                <option value="5m_plus">$5M+</option>
               </select>
               <p class="help">Meta, TikTok and similar, combined.</p>
             </div>
@@ -159,18 +164,20 @@
                 <label class="chk"><input type="checkbox" name="wants" value="whitelisting" required><span>Whitelisting or partnership ads</span></label>
                 <label class="chk"><input type="checkbox" name="wants" value="retainers" required><span>Ongoing creator retainers</span></label>
                 <label class="chk"><input type="checkbox" name="wants" value="tiktok_affiliate" required><span>TikTok Shop affiliate content</span></label>
+                <label class="chk"><input type="checkbox" name="wants" value="creative_strategist" required><span>A creative strategist for our brand</span></label>
               </div>
             </div>
 
             <div class="field"><label for="videos_per_month">Videos per month <b>*</b></label>
               <select id="videos_per_month" name="videos_per_month" required>
                 <option value="" selected></option>
-                <option value="under_10" data-label="1 to 5">1 to 5</option>
-                <option value="10_30" data-label="6 to 15">6 to 15</option>
-                <option value="10_30" data-label="16 to 30">16 to 30</option>
-                <option value="30_100" data-label="31 to 60">31 to 60</option>
-                <option value="30_100" data-label="60+">60+</option>
-                <option value="not_sure" data-label="Not sure yet">Not sure yet</option>
+                <option value="1_15">1 to 15</option>
+                <option value="16_50">16 to 50</option>
+                <option value="51_150">51 to 150</option>
+                <option value="151_500">151 to 500</option>
+                <option value="501_2000">501 to 2,000</option>
+                <option value="2000_plus">2,001+</option>
+                <option value="not_sure">Not sure yet</option>
               </select>
               <p class="help">Your best estimate.</p>
             </div>
@@ -178,12 +185,14 @@
             <div class="field"><label for="budget_band">Monthly creator and content budget <b>*</b></label>
               <select id="budget_band" name="budget_band" required>
                 <option value="" selected></option>
-                <option value="under_1k" data-label="Under $1K">Under $1K</option>
-                <option value="1k_3k" data-label="$1K to $3K">$1K to $3K</option>
-                <option value="3k_10k" data-label="$3K to $10K">$3K to $10K</option>
-                <option value="10k_plus" data-label="$10K to $25K">$10K to $25K</option>
-                <option value="10k_plus" data-label="$25K+">$25K+</option>
-                <option value="not_sure" data-label="Not sure yet">Not sure yet</option>
+                <option value="under_1k">Under $1K</option>
+                <option value="1k_3k">$1K to $3K</option>
+                <option value="3k_10k">$3K to $10K</option>
+                <option value="10k_25k">$10K to $25K</option>
+                <option value="25k_100k">$25K to $100K</option>
+                <option value="100k_500k">$100K to $500K</option>
+                <option value="500k_plus">$500K+</option>
+                <option value="not_sure">Not sure yet</option>
               </select>
               <p class="help">What you could put toward creators and content each month. This is not a quote.</p>
             </div>

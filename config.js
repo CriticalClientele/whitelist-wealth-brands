@@ -25,7 +25,7 @@ window.PB_CONFIG = {
   // The page text says applications are saved: CAPTURE_URL and the v3 consent text must go live together.
   CAPTURE_URL: "",
   // Same value as PUBLIC_TOKEN in Code.gs. Public by design; it only stops drive-by posts.
-  CAPTURE_TOKEN: "",
+  CAPTURE_TOKEN: "w48dijFrpqBDNSPgqGWyIQ2lKQ0gjyZS",
 
   // Bump CONSENT_VERSION whenever the consent sentence changes; PRIVACY_VERSION / TERMS_VERSION = "Last updated" date on those pages.
   CONSENT_VERSION: "consent-brands-ww-v3",

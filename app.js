@@ -146,8 +146,10 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     box.innerHTML = "";
     var fr = document.createElement("iframe");
     fr.src = full; fr.title = "Whitelist Wealth brand call"; fr.id = "ghl-cal-frame";
-    fr.setAttribute("scrolling", "no");
-    fr.style.cssText = "width:100%;border:none;overflow:hidden;min-height:700px;display:block";
+    /* GHL does not always report the height of the details step (taller than the date picker), so start tall,
+       allow scrolling inside, and only ever grow. */
+    fr.setAttribute("scrolling", "auto");
+    fr.style.cssText = "width:100%;border:none;height:1150px;display:block";
     box.appendChild(fr);
   }
 
@@ -356,7 +358,7 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     var fr = $("ghl-cal-frame");
     if (!fr || e.source !== fr.contentWindow || !/^https:\/\/([a-z0-9-]+\.)*(leadconnectorhq\.com|msgsndr\.com)$/.test(e.origin)) return;
     if (!Array.isArray(d)) return;
-    if (d[0] === "highlevel.setHeight" && d[1] && d[1].height) { fr.style.height = Math.max(560, Math.min(2000, +d[1].height || 0)) + "px"; return; }
+    if (d[0] === "highlevel.setHeight" && d[1] && d[1].height) { var nh = Math.min(2000, (+d[1].height || 0) + 60); if (nh > (parseInt(fr.style.height, 10) || 0)) fr.style.height = nh + "px"; return; }
     if (d[0] === "msgsndr-booking-complete") booked({});
   });
 

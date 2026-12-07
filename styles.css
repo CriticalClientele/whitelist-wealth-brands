@@ -246,6 +246,7 @@ select option{background:#16140F;color:var(--cream)}
 .foot-logo.logo-text{height:auto;font-size:30px;margin-bottom:12px}
 @media (min-width:900px){.logo.logo-text{font-size:26px}}
 .cal .calendly-inline-widget{width:100%}
+.cal .ghl-cal{width:100%;background:#fff;border-radius:12px;overflow:hidden}
 
 /* ---- thank-you page + creators block ---- */
 .ty-hero .micro{margin-top:12px}

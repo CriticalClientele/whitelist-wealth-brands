@@ -4,6 +4,11 @@ window.PB_CONFIG = {
   // Empty = the qualified screen shows the "[CALENDLY: Aiden]" placeholder box.
   CALENDLY_URL: "https://calendly.com/aiden-maselli/whitelist-wealth-x-brand-partnership",
 
+  // GoHighLevel booking widget in Austin's WW sub-account. Used only when BOOKING_PROVIDER is "ghl".
+  // Flip to "ghl" only together with the thank-you/Terms/Privacy copy that names GHL instead of Calendly.
+  GHL_BOOKING_URL: "https://api.leadconnectorhq.com/widget/bookings/trybe-brand-partnerships",
+  BOOKING_PROVIDER: "ghl",   // "calendly" | "ghl"
+
   // VSL embed URL (YouTube / Vimeo / Wistia / Loom *embed* URL). Empty = "[VSL]" placeholder box.
   VSL_EMBED_URL: "",
 

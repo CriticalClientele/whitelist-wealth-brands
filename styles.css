@@ -38,7 +38,12 @@ p{margin:0 0 1em}
 .btn:hover{background:var(--violet);border-color:var(--violet)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.6;cursor:default}
-.btn-sm{min-height:42px;padding:8px 16px;font-size:14px}
+.btn-sm{min-height:42px;padding:8px 16px;font-size:14px;white-space:nowrap;flex-shrink:0}
+.top-in .logo{min-width:0;flex-shrink:1}
+@media (max-width:420px){
+  .top-in .logo img{height:22px}
+  .top-in .btn-sm{font-size:13px;padding:8px 12px;min-height:38px}
+}
 .btn-lg{min-height:56px;padding:14px 32px;font-size:18px}
 .btn-ghost{background:transparent;color:var(--cream);border-color:var(--line)}
 .btn-ghost:hover{background:transparent;border-color:var(--cream)}

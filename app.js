@@ -128,8 +128,32 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
   }
   window.addEventListener("hashchange", route);
 
+  /* ---- GHL booking widget (BOOKING_PROVIDER "ghl"). Prefills name, email, phone via query string (tested 2026-12-06).
+     The widget posts ["highlevel.setHeight", {height}] and ["msgsndr-booking-complete", {...}] to this page. ---- */
+  function setupGhlCalendar(a) {
+    var url = (C.GHL_BOOKING_URL || "").trim();
+    var ph = $("cal-ph"), box = $("cal-embed"), openBtn = $("cal-open");
+    if (!url) { ph.hidden = false; box.hidden = true; openBtn.hidden = true; return; }
+    var params = { first_name: a.first_name || "", last_name: a.last_name || "", email: a.email || "", phone: a.phone || "" };
+    var qs = Object.keys(params).filter(function (k) { return params[k]; })
+      .map(function (k) { return k + "=" + encodeURIComponent(params[k]); }).join("&");
+    var full = url + (url.indexOf("?") > -1 ? "&" : "?") + qs;
+    ph.hidden = true; box.hidden = false;
+    box.className = "ghl-cal";
+    openBtn.href = full; openBtn.hidden = false;   /* second option (ad blockers, in-app browsers) */
+    if (box.getAttribute("data-init") === full) return;
+    box.setAttribute("data-init", full);
+    box.innerHTML = "";
+    var fr = document.createElement("iframe");
+    fr.src = full; fr.title = "Whitelist Wealth brand call"; fr.id = "ghl-cal-frame";
+    fr.setAttribute("scrolling", "no");
+    fr.style.cssText = "width:100%;border:none;overflow:hidden;min-height:700px;display:block";
+    box.appendChild(fr);
+  }
+
   /* ---- Calendly inline embed. Empty CALENDLY_URL = the "[CALENDLY: Aiden]" placeholder box stays. ---- */
   function setupCalendar(a) {
+    if (C.BOOKING_PROVIDER === "ghl") return setupGhlCalendar(a);
     var url = (C.CALENDLY_URL || "").trim();
     var ph = $("cal-ph"), box = $("cal-embed"), openBtn = $("cal-open");
     if (!url) { ph.hidden = false; box.hidden = true; openBtn.hidden = true; return; }
@@ -307,21 +331,33 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     setTimeout(done, 400);
   });
 
-  /* ---- booking made in the Calendly embed: record it, then go to the thank-you page (no query string) ---- */
+  /* ---- booking made in the embed (Calendly or GHL): record it, then go to the thank-you page (no query string) ---- */
   var redirected = false;
-  window.addEventListener("message", function (e) {
-    if (e.origin !== "https://calendly.com") return;
-    var d = e.data;
-    if (!d || d.event !== "calendly.event_scheduled" || redirected) return;
+  function booked(extra) {
+    if (redirected) return;
     redirected = true;
-    var pl = d.payload || {};
     var stored = readStored() || {};
     var go = function () { location.href = C.THANK_YOU_PATH || "/thank-you"; };
     resendPending();
-    send({ type: "booking", token: C.CAPTURE_TOKEN, app_id: load("pb_app_id") || "", email: stored.email || "",
-           calendly_event_uri: (pl.event && pl.event.uri) || "", calendly_invitee_uri: (pl.invitee && pl.invitee.uri) || "" })
-      .then(go, go);
+    var msg = { type: "booking", token: C.CAPTURE_TOKEN, app_id: load("pb_app_id") || "", email: stored.email || "" };
+    Object.keys(extra || {}).forEach(function (k) { msg[k] = extra[k]; });
+    send(msg).then(go, go);
     setTimeout(go, 1500);   /* never trap the brand if the network is slow */
+  }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (e.origin === "https://calendly.com") {
+      if (!d || d.event !== "calendly.event_scheduled") return;
+      var pl = d.payload || {};
+      booked({ calendly_event_uri: (pl.event && pl.event.uri) || "", calendly_invitee_uri: (pl.invitee && pl.invitee.uri) || "" });
+      return;
+    }
+    /* GHL: only trust messages from our own widget iframe on a LeadConnector host */
+    var fr = $("ghl-cal-frame");
+    if (!fr || e.source !== fr.contentWindow || !/^https:\/\/([a-z0-9-]+\.)*(leadconnectorhq\.com|msgsndr\.com)$/.test(e.origin)) return;
+    if (!Array.isArray(d)) return;
+    if (d[0] === "highlevel.setHeight" && d[1] && d[1].height) { fr.style.height = Math.max(560, Math.min(2000, +d[1].height || 0)) + "px"; return; }
+    if (d[0] === "msgsndr-booking-complete") booked({});
   });
 
   /* test hook for the preview: window.__pbQualify(answers) */

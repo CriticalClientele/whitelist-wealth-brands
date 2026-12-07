@@ -146,11 +146,16 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     box.innerHTML = "";
     var fr = document.createElement("iframe");
     fr.src = full; fr.title = "Whitelist Wealth brand call"; fr.id = "ghl-cal-frame";
-    /* GHL does not always report the height of the details step (taller than the date picker), so start tall,
-       allow scrolling inside, and only ever grow. */
-    fr.setAttribute("scrolling", "auto");
-    fr.style.cssText = "width:100%;border:none;height:1150px;display:block";
+    /* Same shape as GHL's official embed code: their form_embed.js resizes the iframe on every step
+       (it speaks iframe-resizer with the widget). Without it the widget only reports its first height. */
+    fr.setAttribute("scrolling", "no");
+    fr.style.cssText = "width:100%;border:none;overflow:hidden;min-height:640px;display:block";
     box.appendChild(fr);
+    if (!$("ghl-embed-js")) {
+      var s = document.createElement("script");
+      s.id = "ghl-embed-js"; s.src = "https://link.msgsndr.com/js/form_embed.js"; s.async = true;
+      document.body.appendChild(s);
+    }
   }
 
   /* ---- Calendly inline embed. Empty CALENDLY_URL = the "[CALENDLY: Aiden]" placeholder box stays. ---- */
@@ -358,7 +363,6 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     var fr = $("ghl-cal-frame");
     if (!fr || e.source !== fr.contentWindow || !/^https:\/\/([a-z0-9-]+\.)*(leadconnectorhq\.com|msgsndr\.com)$/.test(e.origin)) return;
     if (!Array.isArray(d)) return;
-    if (d[0] === "highlevel.setHeight" && d[1] && d[1].height) { var nh = Math.min(2000, (+d[1].height || 0) + 60); if (nh > (parseInt(fr.style.height, 10) || 0)) fr.style.height = nh + "px"; return; }
     if (d[0] === "msgsndr-booking-complete") booked({});
   });
 

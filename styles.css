@@ -1,6 +1,6 @@
 :root{
   --bg:#0B0A08; --bg2:#12100D; --card:#16140F; --line:rgba(242,238,226,.14);
-  --cream:#F2EEE2; --mute:#C2BDAE; --violet:#9B87F5; --violet-d:#7C68DB;
+  --cream:#F2EEE2; --mute:#C2BDAE; --violet:#009E5D; --violet-d:#007A48;
   --r:16px;
   --head:"Inter Tight","Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -51,8 +51,8 @@ p{margin:0 0 1em}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 
 /* hero */
-.hero{padding:56px 0 48px;background:radial-gradient(900px 420px at 15% -10%,rgba(155,135,245,.14),transparent 70%)}
-.pill{display:inline-block;border:1px solid rgba(155,135,245,.55);color:var(--violet);border-radius:999px;padding:6px 14px;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;margin-bottom:24px}
+.hero{padding:56px 0 48px;background:radial-gradient(900px 420px at 15% -10%,rgba(0,158,93,.14),transparent 70%)}
+.pill{display:inline-block;border:1px solid rgba(0,158,93,.55);color:var(--violet);border-radius:999px;padding:6px 14px;font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.12em;margin-bottom:24px}
 .hero h1{max-width:960px}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:32px}
 .micro{margin:16px 0 0;color:var(--mute);font-size:16px}
@@ -91,7 +91,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .fit{display:grid;gap:14px}
 .fit-col{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--card)}
 .fit-col h3{margin-bottom:16px}
-.fit-col.yes{border-color:rgba(155,135,245,.5)}
+.fit-col.yes{border-color:rgba(0,158,93,.5)}
 .fit-col ul{margin:0;padding:0;list-style:none}
 .fit-col li{position:relative;padding-left:28px;margin-bottom:12px;color:var(--cream);font-size:16.5px}
 .fit-col li:before{position:absolute;left:0;top:0;font-weight:800}
@@ -109,7 +109,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .faq p{color:var(--mute);margin:0 0 22px;max-width:640px}
 
 /* apply */
-.apply-sec{background:radial-gradient(800px 380px at 85% 0,rgba(155,135,245,.12),transparent 70%)}
+.apply-sec{background:radial-gradient(800px 380px at 85% 0,rgba(0,158,93,.12),transparent 70%)}
 .apply-head{margin-bottom:28px}
 .apply-head h2{margin-bottom:0}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px}
@@ -143,7 +143,7 @@ select option{background:#16140F;color:var(--cream)}
 .chk input:checked,.rad input:checked{border-color:var(--violet);background:var(--violet)}
 .chk input:checked:after{content:"";width:6px;height:11px;border:solid #0B0A08;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .rad input:checked:after{content:"";width:8px;height:8px;border-radius:50%;background:#0B0A08}
-.opts .chk:has(input:checked),.opts .rad:has(input:checked){border-color:var(--violet);background:rgba(155,135,245,.1)}
+.opts .chk:has(input:checked),.opts .rad:has(input:checked){border-color:var(--violet);background:rgba(0,158,93,.1)}
 .field.check .chk{align-items:flex-start;font-weight:400;font-size:16px}
 .field.check a,.help a{color:var(--cream)}
 .btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
@@ -154,13 +154,13 @@ select option{background:#16140F;color:var(--cream)}
 .result{padding:72px 0 88px;min-height:60vh}
 .result h1{font-size:clamp(34px,8vw,60px)}
 .cal{margin:30px 0 14px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
-.cal-ph{padding:80px 20px;text-align:center;color:var(--mute);border:2px dashed rgba(155,135,245,.5);margin:12px;border-radius:12px}
+.cal-ph{padding:80px 20px;text-align:center;color:var(--mute);border:2px dashed rgba(0,158,93,.5);margin:12px;border-radius:12px}
 .cal iframe{width:100%;min-height:760px;border:0;display:block;background:#fff}
 .cal-alt{margin:0 0 18px}
 .expect{margin:28px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .expect li{position:relative;padding:14px 16px 14px 44px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .expect li:before{content:"";position:absolute;left:18px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--violet)}
-.note-card{background:var(--card);border:1px solid rgba(155,135,245,.5);border-radius:var(--r);padding:24px;margin:28px 0}
+.note-card{background:var(--card);border:1px solid rgba(0,158,93,.5);border-radius:var(--r);padding:24px;margin:28px 0}
 .note-card p{margin-bottom:20px}
 .note-card a:not(.btn){word-break:break-all}
 
@@ -177,7 +177,7 @@ select option{background:#16140F;color:var(--cream)}
 /* legal placeholder pages */
 .legal{padding:72px 0 96px}
 .legal h1{font-size:clamp(34px,8vw,56px);margin-bottom:22px}
-.draft-box{border:2px dashed rgba(155,135,245,.6);border-radius:var(--r);padding:28px;background:var(--card);font-weight:700;font-family:var(--head);font-size:20px;letter-spacing:-.01em}
+.draft-box{border:2px dashed rgba(0,158,93,.6);border-radius:var(--r);padding:28px;background:var(--card);font-weight:700;font-family:var(--head);font-size:20px;letter-spacing:-.01em}
 .back{display:inline-block;margin-bottom:28px;color:var(--cream)}
 
 @media (min-width:640px){
@@ -219,7 +219,7 @@ select option{background:#16140F;color:var(--cream)}
 .vsl{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;margin:24px 0 0;background:#050403;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .vsl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vsl-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--head);font-weight:800;font-size:clamp(28px,8vw,56px);color:var(--mute)}
-.funnel{padding:40px 0 64px;scroll-margin-top:64px;background:radial-gradient(800px 380px at 85% 0,rgba(155,135,245,.12),transparent 70%)}
+.funnel{padding:40px 0 64px;scroll-margin-top:64px;background:radial-gradient(800px 380px at 85% 0,rgba(0,158,93,.12),transparent 70%)}
 .funnel{border-top:1px solid var(--line)}
 #apply{scroll-margin-top:64px}
 .funnel .apply-head{margin-bottom:12px}

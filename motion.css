@@ -9,7 +9,7 @@
 @keyframes pm-drift{0%{transform:translate3d(-4%,-2%,0) scale(1)}50%{transform:translate3d(5%,3%,0) scale(1.12)}100%{transform:translate3d(-4%,-2%,0) scale(1)}}
 .hero{position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;left:-10%;top:-30%;width:70%;height:120%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(155,135,245,.2),transparent 70%);animation:pm-drift 16s ease-in-out infinite;will-change:transform}
+  background:radial-gradient(closest-side,rgba(0,158,93,.2),transparent 70%);animation:pm-drift 16s ease-in-out infinite;will-change:transform}
 .hero .wrap{position:relative;z-index:1}
 .hero .pill{animation:pm-rise .6s var(--ease) both}
 .hero h1{animation:pm-rise .7s var(--ease) .12s both}
@@ -41,9 +41,9 @@
 /* ---- hover lift (pointer devices only) ---- */
 @media (hover:hover){
   .card,.stat,.fit-col{transition:opacity .6s var(--ease),transform .25s var(--ease),border-color .25s,box-shadow .25s}
-  .card.in:hover,.stat.in:hover,.fit-col.in:hover{transform:translateY(-4px);border-color:rgba(155,135,245,.55);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(155,135,245,.12)}
+  .card.in:hover,.stat.in:hover,.fit-col.in:hover{transform:translateY(-4px);border-color:rgba(0,158,93,.55);box-shadow:0 14px 34px rgba(0,0,0,.45),0 0 0 1px rgba(0,158,93,.12)}
   .btn{transition:background .15s,transform .2s var(--ease),border-color .15s,box-shadow .2s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(155,135,245,.3)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,158,93,.3)}
   .btn:active{transform:translateY(1px);box-shadow:none}
   .btn-ghost:hover{box-shadow:none}
 }
@@ -67,7 +67,7 @@
 .steps .line{position:absolute;left:21px;width:2px;background:var(--line);pointer-events:none;z-index:0;border-radius:2px}
 .steps .line i{position:absolute;inset:0;background:var(--violet);transform:scaleY(0);transform-origin:top;border-radius:2px;will-change:transform}
 .steps .sn{position:relative;z-index:1;background:var(--bg);transition:background .35s,color .35s,box-shadow .35s,transform .35s var(--ease)}
-.steps li.on .sn{background:var(--violet);color:#0B0A08;box-shadow:0 0 0 6px rgba(155,135,245,.18);transform:scale(1.06)}
+.steps li.on .sn{background:var(--violet);color:#0B0A08;box-shadow:0 0 0 6px rgba(0,158,93,.18);transform:scale(1.06)}
 .steps li{border-top-color:var(--line)}
 .steps li.rv{transition-delay:0s}
 

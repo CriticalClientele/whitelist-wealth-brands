@@ -22,15 +22,15 @@ window.PB_CONFIG = {
   REVIEW_GOES_TO_CALENDAR: true,
 
   // Application capture (Apps Script web app URL ending /exec). Empty = capture off.
-  // The page text says applications are saved: CAPTURE_URL and the v3 consent text must go live together.
+  // The page text says applications are saved: CAPTURE_URL and the v4 consent text must go live together.
   CAPTURE_URL: "https://script.google.com/macros/s/AKfycbydY0cW09s6H7L0o8I5Eo1H4s6Dqlem6rOfphZzPtLckYbmyQ37pjud2086KUVgt9QG/exec",
   // Same value as PUBLIC_TOKEN in Code.gs. Public by design; it only stops drive-by posts.
   CAPTURE_TOKEN: "w48dijFrpqBDNSPgqGWyIQ2lKQ0gjyZS",
 
   // Bump CONSENT_VERSION whenever the consent sentence changes; PRIVACY_VERSION / TERMS_VERSION = "Last updated" date on those pages.
-  CONSENT_VERSION: "consent-brands-ww-v3",
-  PRIVACY_VERSION: "2026-12-05",
-  TERMS_VERSION: "2026-12-05",
+  CONSENT_VERSION: "consent-brands-ww-v4",
+  PRIVACY_VERSION: "2026-12-06",
+  TERMS_VERSION: "2026-12-06",
 
   THANK_YOU_PATH: "/thank-you"
 };

@@ -51,15 +51,15 @@
 
 /* ---- two-step review band ---- */
 .review-viz{display:flex;align-items:center;margin-top:30px;max-width:420px}
-.review-viz .node{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:2px solid #5B49C2;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .4s,border-color .4s}
+.review-viz .node{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:2px solid #007A48;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .4s,border-color .4s}
 .review-viz .node svg{width:26px;height:26px}
 .review-viz .node path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .5s var(--ease)}
 .review-viz .bar{flex:1 1 auto;height:3px;background:rgba(11,10,8,.14);position:relative;overflow:hidden;border-radius:3px}
-.review-viz .bar i{position:absolute;inset:0;background:#5B49C2;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
-.review-viz.in .n1{background:#5B49C2;transition-delay:.2s}
+.review-viz .bar i{position:absolute;inset:0;background:#007A48;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.review-viz.in .n1{background:#007A48;transition-delay:.2s}
 .review-viz.in .n1 path{stroke-dashoffset:0;transition-delay:.45s}
 .review-viz.in .bar i{transform:scaleX(1);transition-delay:.9s}
-.review-viz.in .n2{background:#5B49C2;transition-delay:1.55s}
+.review-viz.in .n2{background:#007A48;transition-delay:1.55s}
 .review-viz.in .n2 path{stroke-dashoffset:0;transition-delay:1.8s}
 
 /* ---- how it works: connecting progress line ---- */

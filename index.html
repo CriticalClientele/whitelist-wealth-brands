@@ -19,6 +19,35 @@
 <link rel="stylesheet" href="motion.css">
 </head>
 <body data-page="brands">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-calcheck" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></symbol>
+<symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18M9 20v-6h6v6"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-day" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><rect x="8" y="13" width="4" height="4" rx=".6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M16.5 4.6a3.5 3.5 0 0 1 0 6.8M22 21v-1a6 6 0 0 0-4-5.6"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"/><path d="M14 3l5 5v2M14 3v5h5"/><path d="M13 20l1-3 6-6 2 2-6 6z"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L3 21l1.6-5A8.5 8.5 0 1 1 21 12z"/></symbol>
+<symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1.5-2 2-5 2"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></symbol>
+<symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 9.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L4 14.5a1.5 1.5 0 0 1 2.4-1.7L9 15"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4v16M6 14l6 6 6-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+<symbol id="i-userplus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></symbol>
+<symbol id="i-okc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+</defs></svg>
+
 
 <header class="top">
   <div class="wrap top-in">
@@ -43,9 +72,8 @@
     <div class="wrap narrow">
       <div class="apply-head">
         <h2>Ready to work with Whitelist Wealth?</h2>
-        <p class="lead sm">Tell us about your brand. If it's a fit, you can book a call the same minute.</p>
+        <p class="chips apply-chips"><span class="chip chip-lg"><svg class="ic"><use href="#i-clock"/></svg>Takes about 3 minutes</span><span class="chip chip-lg"><svg class="ic"><use href="#i-calcheck"/></svg>If it's a fit, you can book a call the same minute</span></p>
       </div>
-      <p class="micro">Takes about 3 minutes. Qualified brands pick a call time right after.</p>
 
       <div class="form-card">
         <h3 class="form-title">Apply to work with Whitelist Wealth</h3>
@@ -289,43 +317,62 @@
 <section class="proof" aria-label="Results">
   <div class="wrap">
     <div class="stats">
-      <div class="stat">
-        <p class="num">$2.73M</p>
-        <p class="stat-l">Ravine's reported sales in November 2026. Ravine is a Trybe brand that Austin McCoo of Whitelist Wealth manages.</p>
+      <div class="ravine">
+        <p class="ravine-bar"><svg class="ic"><use href="#i-store"/></svg><span>Ravine is a Trybe brand that Austin McCoo of Whitelist Wealth manages.</span></p>
+        <div class="ravine-tiles">
+          <div class="stat">
+            <span class="sico"><svg class="ic"><use href="#i-trend"/></svg></span>
+            <p class="num">$2.73M</p>
+            <p class="stat-l">Ravine's reported sales, November 2026</p>
+            <p class="chips"><span class="chip"><svg class="ic"><use href="#i-info"/></svg>Reported by the brand, not independently verified</span></p>
+          </div>
+          <div class="stat">
+            <span class="sico"><svg class="ic"><use href="#i-day"/></svg></span>
+            <p class="num">$428K</p>
+            <p class="stat-l">Ravine's reported sales, Black Friday 2026 (one day)</p>
+            <p class="chips"><span class="chip"><svg class="ic"><use href="#i-info"/></svg>Reported by the brand, not independently verified</span></p>
+          </div>
+        </div>
       </div>
-      <div class="stat">
-        <p class="num">$428K</p>
-        <p class="stat-l">Ravine's reported sales on Black Friday 2026, in a single day</p>
-      </div>
-      <div class="stat">
+      <div class="stat stat-c">
+        <span class="sico"><svg class="ic"><use href="#i-users"/></svg></span>
         <p class="num">18</p>
-        <p class="stat-l">of Whitelist Wealth's creator students each drove $100K+ in Trybe sales (GMV) in the last 30 days, as of December 2026. 5 of them drove $300K+.</p>
+        <p class="stat-l">of Whitelist Wealth's creator students each drove $100K+ in Trybe sales (GMV)</p>
+        <p class="sub"><svg class="ic"><use href="#i-trend"/></svg>5 of those students drove $300K+</p>
+        <p class="chips"><span class="chip"><svg class="ic"><use href="#i-info"/></svg>Gross sales (GMV), not creator earnings</span><span class="chip"><svg class="ic"><use href="#i-clock"/></svg>Last 30 days, as of December 2026</span></p>
       </div>
     </div>
-    <p class="foot-note">Ravine's figures are reported by the brand and have not been independently verified. Ravine is a Trybe brand that Austin McCoo of Whitelist Wealth manages. Creator figures are gross sales (GMV) on Trybe, not creator earnings, by students of Whitelist Wealth's creator community, for the last 30 days as of December 2026, as reported on Trybe. They show what these students have done, not who will work on your brand. These are among our strongest results and are not typical. Your results depend on your product, offer, price and ad spend, and nothing here is a guarantee.</p>
-  </div>
-</section>
+    <p class="vis-line">These are among our strongest results and are not typical. Your results depend on your product, offer, price and ad spend, and nothing here is a guarantee. These students show what they have done, not who will work on your brand.</p>
+    <details class="notes">
+      <summary>Read full notes<svg class="ic chev"><use href="#i-chev"/></svg></summary>
+      <p>Ravine's figures are reported by the brand and have not been independently verified. Ravine is a Trybe brand that Austin McCoo of Whitelist Wealth manages. Creator figures are gross sales (GMV) on Trybe, not creator earnings, by students of Whitelist Wealth's creator community, for the last 30 days as of December 2026, as reported on Trybe. They show what these students have done, not who will work on your brand. These are among our strongest results and are not typical. Your results depend on your product, offer, price and ad spend, and nothing here is a guarantee.</p>
+    </details>
 
-<section class="sec" id="creators">
-  <div class="wrap">
-    <p class="label">WHERE OUR CREATORS COME FROM</p>
-    <h2>Our creators come from Whitelist Wealth.</h2>
-    <p class="lead sm">Whitelist Wealth is also the name of Austin McCoo's paid creator community on Skool. It has 1.4k members as of December 5, 2026 (shown on its public Skool page), and it teaches creators to make UGC for brands on Trybe. Most of our creators come from there. The agency and the community share the name. Before a creator works on your brand, we review their past work for your category.</p>
-    <p class="lead sm">The 18 creators in the numbers above are students of that community. That shows what these students have done on Trybe. It does not mean they will work on your brand. Results vary and are not guaranteed.</p>
+    <details class="strip" id="creators">
+      <summary>
+        <span class="sico"><svg class="ic"><use href="#i-cap"/></svg></span>
+        <span class="st"><b>Most of our creators come from Austin McCoo's paid Skool community</b><span class="cap">1.4k community members as of December 5, 2026 (shown on its public Skool page)</span></span>
+        <span class="more">Details<svg class="ic chev"><use href="#i-chev"/></svg></span>
+      </summary>
+      <div class="strip-body">
+        <p>Whitelist Wealth is also the name of Austin McCoo's paid creator community on Skool. It has 1.4k members as of December 5, 2026 (shown on its public Skool page), and it teaches creators to make UGC for brands on Trybe. Most of our creators come from there. The agency and the community share the name. Before a creator works on your brand, we review their past work for your category.</p>
+        <p>The 18 creators in the numbers above are students of that community. That shows what these students have done on Trybe. It does not mean they will work on your brand. Results vary and are not guaranteed.</p>
+      </div>
+    </details>
   </div>
 </section>
 
 <section class="sec" id="handle">
   <div class="wrap">
-    <p class="label">WHAT WHITELIST WEALTH HANDLES FOR YOU</p>
-    <h2>Whitelist Wealth takes the creator side off your plate.</h2>
+    <p class="label">WHAT WE HANDLE</p>
+    <h2>We take the creator side off your plate.</h2>
     <div class="grid6">
-      <article class="card"><span class="idx">01</span><h3>Highly vetted creators</h3><p>Creators we have vetted for experience in your category.</p></article>
-      <article class="card"><span class="idx">02</span><h3>Scripts, angles and hooks</h3><p>Your creative strategist writes them for your product and updates them weekly from what's getting spend on TikTok Shop, Daily Virals, Kalodata, Trybe Daily and your competitors' Meta ads.</p></article>
-      <article class="card"><span class="idx">03</span><h3>Creator training</h3><p>Hooks, product demos and what converts on Meta, TikTok and Instagram.</p></article>
-      <article class="card"><span class="idx">04</span><h3>Your own creators community</h3><p>Every brand gets its own private space on a third-party chat platform, with owner access. We run it day to day, and you can message all your creators in one place.</p></article>
-      <article class="card"><span class="idx">05</span><h3>Volume that keeps coming</h3><p>New content every week, plus incentives like creator retainers for a steady flow of videos.</p></article>
-      <article class="card"><span class="idx">06</span><h3>One point of contact</h3><p>We handle all creator comms so your team stays hands-off. You just run the ads.</p></article>
+      <details class="card"><summary><span class="ico"><svg class="ic"><use href="#i-shield"/></svg></span><span class="ct"><h3>Highly vetted creators</h3><span class="cap">Vetted for experience in your category</span></span></summary><p>Creators we have vetted for experience in your category.</p></details>
+      <details class="card"><summary><span class="ico"><svg class="ic"><use href="#i-pen"/></svg></span><span class="ct"><h3>Scripts, angles and hooks</h3><span class="cap">Written for your product, updated weekly</span></span></summary><p>Your creative strategist writes them for your product and updates them weekly from what's getting spend on TikTok Shop, Daily Virals, Kalodata, Trybe Daily and your competitors' Meta ads.</p></details>
+      <details class="card"><summary><span class="ico"><svg class="ic"><use href="#i-cap"/></svg></span><span class="ct"><h3>Creator training</h3><span class="cap">Hooks, demos, and what converts</span></span></summary><p>Hooks, product demos and what converts on Meta, TikTok and Instagram.</p></details>
+      <details class="card"><summary><span class="ico"><svg class="ic"><use href="#i-chat"/></svg></span><span class="ct"><h3>Your own creators community</h3><span class="cap">Private space, owner access, we run it</span></span></summary><p>Every brand gets its own private space on a third-party chat platform, with owner access. We run it day to day, and you can message all your creators in one place.</p></details>
+      <details class="card"><summary><span class="ico"><svg class="ic"><use href="#i-repeat"/></svg></span><span class="ct"><h3>Volume that keeps coming</h3><span class="cap">New content every week</span></span></summary><p>New content every week, plus incentives like creator retainers for a steady flow of videos.</p></details>
+      <details class="card"><summary><span class="ico"><svg class="ic"><use href="#i-headset"/></svg></span><span class="ct"><h3>One point of contact</h3><span class="cap">We handle all creator comms</span></span></summary><p>We handle all creator comms so your team stays hands-off. You just run the ads.</p></details>
     </div>
   </div>
 </section>
@@ -334,6 +381,19 @@
   <div class="wrap band-in">
     <p class="label">The Whitelist Wealth two-step review</p>
     <h2>Every video comes to Whitelist Wealth first.</h2>
+    <div class="flow">
+      <div class="fnode"><span class="fic"><svg class="ic"><use href="#i-video"/></svg></span><b>Creator video</b></div>
+      <div class="flink" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></div>
+      <div class="fnode fn-review"><span class="fic"><svg class="ic"><use href="#i-clip"/></svg></span><b>Step 1: We review</b>
+        <ul class="outs">
+          <li class="ok"><svg class="ic"><use href="#i-check"/></svg>Approve</li>
+          <li class="rev"><svg class="ic"><use href="#i-undo"/></svg>Revision</li>
+          <li class="rej"><svg class="ic"><use href="#i-x"/></svg>Reject</li>
+        </ul>
+      </div>
+      <div class="flink lbl"><svg class="ic"><use href="#i-arrow"/></svg><span>Only approved videos reach you.</span></div>
+      <div class="fnode fn-you"><span class="fic"><svg class="ic"><use href="#i-hand"/></svg></span><b>Step 2: You decide what runs</b><span class="cap">You have the final say on what runs.</span></div>
+    </div>
     <p class="band-p">We approve it, ask for a revision, or reject it. Only approved videos reach you. You have the final say on what runs.</p>
   </div>
 </section>
@@ -341,13 +401,13 @@
 <section class="sec" id="how">
   <div class="wrap">
     <p class="label">HOW IT WORKS</p>
-    <h2>From application to first videos with Whitelist Wealth.</h2>
-    <ol class="steps">
-      <li><span class="sn">1</span><div><h3>Apply and talk</h3><p>Answer a few questions. If it looks like a fit, you pick a time for a call. Our marketing agency, Critical Clientele, runs the call for Whitelist Wealth. We cover your product, volume and what it would take to get started.</p></div></li>
-      <li><span class="sn">2</span><div><h3>Join on Trybe, lock it in</h3><p>After the call, you set up your program in your own Trybe account. Then agreement and payment, and your creative strategist builds your creative brief.</p></div></li>
-      <li><span class="sn">3</span><div><h3>Creators assigned in 7 days</h3><p>Creators are typically assigned within 7 days of signing, and your creators community goes live in that window.</p></div></li>
-      <li><span class="sn">4</span><div><h3>First videos</h3><p>Typically about a week after creators receive samples. We review every video before it reaches you.</p></div></li>
-      <li><span class="sn">5</span><div><h3>Run winners</h3><p>Your creative strategist tracks what gets spend, recommends which winners to run, and briefs the next round. You decide what runs.</p></div></li>
+    <h2>From application to first videos.</h2>
+    <ol class="tl">
+      <li><details><summary><span class="tn"><svg class="ic"><use href="#i-phone"/></svg><i>1</i></span><span class="tt"><h3>Apply and talk</h3><span class="cap">If it fits, Whitelist Wealth schedules a call</span></span></summary><p>Answer a few questions. If it looks like a fit, you pick a time for a call. Our marketing agency, Critical Clientele, runs the call for Whitelist Wealth. We cover your product, volume and what it would take to get started.</p></details></li>
+      <li><details><summary><span class="tn"><svg class="ic"><use href="#i-link"/></svg><i>2</i></span><span class="tt"><h3>Join on Trybe</h3><span class="cap">Your own Trybe account, then agreement and payment</span></span></summary><p>After the call, you set up your program in your own Trybe account. Then agreement and payment, and your creative strategist builds your creative brief.</p></details></li>
+      <li><details><summary><span class="tn"><svg class="ic"><use href="#i-userplus"/></svg><i>3</i></span><span class="tt"><h3>Creators assigned</h3><span class="cap">Typically within 7 days of signing</span></span></summary><p>Creators are typically assigned within 7 days of signing, and your creators community goes live in that window.</p></details></li>
+      <li><details><summary><span class="tn"><svg class="ic"><use href="#i-video"/></svg><i>4</i></span><span class="tt"><h3>First videos</h3><span class="cap">Typically about a week after creators receive samples</span></span></summary><p>Typically about a week after creators receive samples. We review every video before it reaches you. Timing depends on how fast samples reach creators.</p></details></li>
+      <li><details><summary><span class="tn"><svg class="ic"><use href="#i-trend"/></svg><i>5</i></span><span class="tt"><h3>Run winners</h3><span class="cap">Your creative strategist recommends winners. You decide what runs.</span></span></summary><p>Your creative strategist tracks what gets spend, recommends which winners to run, and briefs the next round. You decide what runs.</p></details></li>
     </ol>
     <div class="center"><a class="btn btn-lg js-apply" href="#apply">Apply to work with Whitelist Wealth</a></div>
   </div>
@@ -358,26 +418,26 @@
     <h2>Is Whitelist Wealth a fit?</h2>
     <div class="fit">
       <div class="fit-col yes">
-        <h3>Whitelist Wealth is a fit if you:</h3>
-        <ul>
-          <li>Already run paid social, or are ready to start, and want a steady supply of creator video to test.</li>
-          <li>Sell a physical or digital product on Shopify, TikTok Shop, Amazon or similar.</li>
-          <li>Want experienced, niche creators and are willing to put a real monthly budget behind content.</li>
-          <li>Can get product to US creators when your product needs it.</li>
-          <li>Would rather brief once and review results than manage creators one by one.</li>
+        <h3><svg class="ic"><use href="#i-okc"/></svg>A fit if you:</h3>
+        <ul class="fl">
+          <li><svg class="ic"><use href="#i-check"/></svg>Run paid social, or ready to start</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Sell on Shopify, TikTok Shop, Amazon or similar</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Want experienced creators, with a real monthly budget</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Can ship product to US creators when needed</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Prefer to brief once, then review results</li>
         </ul>
       </div>
       <div class="fit-col no">
-        <h3>Whitelist Wealth is probably not for you if you:</h3>
-        <ul>
-          <li>Want a single cheap video and no ongoing content.</li>
-          <li>Are looking for beginner creators at the lowest possible rate.</li>
-          <li>Are not planning to run the videos as ads or on your own channels.</li>
-          <li>Are pre-launch with no product or offer to test yet.</li>
+        <h3><svg class="ic"><use href="#i-xc"/></svg>Probably not for you if you:</h3>
+        <ul class="fl">
+          <li><svg class="ic"><use href="#i-x"/></svg>Want one cheap video, no ongoing content</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Want beginner creators at the lowest rate</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Won't run videos as ads or on your channels</li>
+          <li><svg class="ic"><use href="#i-x"/></svg>Pre-launch, no product or offer to test yet</li>
         </ul>
       </div>
     </div>
-    <p class="fit-close">Not sure which side you're on? Apply anyway. We'll tell you straight.</p>
+    <p class="fit-close">Not sure? Apply anyway. We'll tell you straight.</p>
   </div>
 </section>
 

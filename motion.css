@@ -30,13 +30,10 @@
 .stat.in:before{transform:scaleX(1)}
 .num{font-variant-numeric:tabular-nums}
 
-/* ---- handle cards: sweep line + number pop ---- */
+/* ---- handle cards: sweep line + line ---- */
 .card{position:relative;overflow:hidden}
 .card:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--violet);transform:scaleX(0);transform-origin:left;transition:transform .8s var(--ease) calc(var(--i,0) * 90ms + 250ms)}
 .card.in:before{transform:scaleX(1)}
-.card .idx{display:inline-block;transform-origin:left center}
-@keyframes pm-pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:none}}
-.card.in .idx{animation:pm-pop .6s var(--ease) calc(var(--i,0) * 90ms + 200ms) both}
 
 /* ---- hover lift (pointer devices only) ---- */
 @media (hover:hover){
@@ -48,19 +45,6 @@
   .btn-ghost:hover{box-shadow:none}
 }
 .chk,.rad{transition:border-color .2s,background-color .2s}
-
-/* ---- two-step review band ---- */
-.review-viz{display:flex;align-items:center;margin-top:30px;max-width:420px}
-.review-viz .node{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:2px solid #007A48;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .4s,border-color .4s}
-.review-viz .node svg{width:26px;height:26px}
-.review-viz .node path{fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .5s var(--ease)}
-.review-viz .bar{flex:1 1 auto;height:3px;background:rgba(11,10,8,.14);position:relative;overflow:hidden;border-radius:3px}
-.review-viz .bar i{position:absolute;inset:0;background:#007A48;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
-.review-viz.in .n1{background:#007A48;transition-delay:.2s}
-.review-viz.in .n1 path{stroke-dashoffset:0;transition-delay:.45s}
-.review-viz.in .bar i{transform:scaleX(1);transition-delay:.9s}
-.review-viz.in .n2{background:#007A48;transition-delay:1.55s}
-.review-viz.in .n2 path{stroke-dashoffset:0;transition-delay:1.8s}
 
 /* ---- how it works: connecting progress line ---- */
 .steps{position:relative}

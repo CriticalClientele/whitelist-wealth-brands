@@ -5,16 +5,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var hasIO = "IntersectionObserver" in window;
 
-  /* ---- two-step review visual (decorative, no text) ---- */
-  var bandIn = document.querySelector(".band-in");
-  if (bandIn) {
-    var chk = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 13.5l5.5 5.5L21 7.5"/></svg>';
-    var v = document.createElement("div");
-    v.className = "review-viz"; v.setAttribute("aria-hidden", "true");
-    v.innerHTML = '<span class="node n1">' + chk + '</span><span class="bar"><i></i></span><span class="node n2">' + chk + '</span>';
-    bandIn.appendChild(v);
-  }
-
   /* ---- how-it-works line ---- */
   var steps = document.querySelector(".steps");
   var lineFill = null, stepLis = [], lineTop = 0, lineH = 0;
@@ -80,11 +70,10 @@
   /* ---- reveal setup ---- */
   if (hasIO) {
     var groups = [
-      ".proof .stat", "#handle .card", ".fit-col", ".steps li", ".faq details",
-      "#creators .label, #creators h2, #creators .lead", "#handle .label, #handle h2",
-      "#how .label, #how h2", "#how .center", ".fit-close", "#faq h2",
-      ".band .label, .band h2, .band-p", ".review-viz", ".foot-top, .legal-line, .disclaimer", ".proof .foot-note",
-      ".funnel .apply-head, .funnel .micro"
+      ".ravine-bar", ".proof .stat", ".vis-line, .notes, .strip", "#handle .card", ".fit-col", ".tl > li", ".faq details",
+      "#handle .label, #handle h2", "#how .label, #how h2", "#how .center", ".fit-close, .fullwords", "#faq h2",
+      ".band .label, .band h2, .band-p", ".flow", ".foot-top, .legal-line, .disclaimer",
+      ".funnel .apply-head"
     ];
     var seen = [];
     groups.forEach(function (sel) {

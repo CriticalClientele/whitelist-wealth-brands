@@ -262,11 +262,6 @@ summary{cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
 summary:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:12px}
 
-/* hero: icon + phrase */
-.hph{display:flex;align-items:center;margin-bottom:.14em}
-.hi{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:.8em;height:.8em;margin-right:.24em;border-radius:.26em;background:rgba(0,158,93,.16);border:1px solid rgba(0,158,93,.5);color:var(--violet)}
-.hi .ic{width:.58em;height:.58em;stroke-width:2}
-@media (min-width:900px){.hph{display:inline-flex;margin:0 .35em .1em}}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
@@ -317,12 +312,10 @@ details[open]>summary .chev{transform:rotate(180deg)}
 .ct{flex:1;min-width:0;display:block}
 .card h3{font-size:18px;margin:0 0 3px}
 .card .cap{font-size:16px}
-.plus{width:24px;height:24px;color:var(--violet);transition:transform .25s}
-details[open]>summary .plus{transform:rotate(45deg)}
 .card p{padding:0 16px 18px;margin:0;color:var(--mute);font-size:16px}
 .card[open]{border-color:rgba(0,158,93,.5)}
 @media (min-width:640px) and (max-width:899px){.grid6{grid-template-columns:1fr 1fr}}
-@media (min-width:900px){.card summary{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}.card .plus{position:absolute;right:16px;top:16px}.card p{padding:0 22px 22px}}
+@media (min-width:900px){.card summary{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}.card p{padding:0 22px 22px}}
 
 /* two-step review flow (on the cream band) */
 .flow{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:8px 0 26px;max-width:520px}
@@ -355,7 +348,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
 
 /* how it works: timeline */
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl>li{position:relative;padding:0 0 6px}
+.tl>li{position:relative;padding:0 0 16px}
 .tl>li:before{content:"";position:absolute;left:27px;top:0;bottom:0;width:3px;background:rgba(0,158,93,.45)}
 .tl>li:first-child:before{top:34px}
 .tl>li:last-child:before{bottom:auto;height:34px}
@@ -367,7 +360,6 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .tl h3{font-size:20px;margin:0 0 4px}
 .tl .cap{font-size:16px}
 .badge{display:inline-block;margin:0 0 6px;padding:3px 10px;border-radius:999px;background:rgba(0,158,93,.18);border:1px solid rgba(0,158,93,.6);color:var(--cream);font-weight:600;font-size:14.5px}
-.tl .plus{margin-top:14px}
 .tl details p{margin:4px 0 16px 70px;color:var(--mute);font-size:16px}
 @media (min-width:900px){
   .tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0 14px;align-items:start}
@@ -375,7 +367,7 @@ details[open]>summary .plus{transform:rotate(45deg)}
   .tl>li:first-child:before{left:28px}
   .tl>li:last-child:before{right:calc(100% - 28px);left:0}
   .tl summary{flex-direction:column;align-items:flex-start;gap:14px;position:relative;padding:0}
-  .tl .plus{margin:0;position:absolute;right:0;top:16px;background:var(--bg)}
+
   .tl details p{margin:10px 0 0}
 }
 
@@ -392,14 +384,6 @@ details[open]>summary .plus{transform:rotate(45deg)}
 .fl li .ic{width:26px;height:26px;padding:4px;border-radius:50%;stroke-width:2.6}
 .fit-col.yes .fl li .ic{background:var(--violet);color:#07140D}
 .fit-col.no .fl li .ic{background:rgba(242,238,226,.16);color:var(--cream)}
-.fullwords{margin-top:18px}
-.fullwords>summary{display:inline-flex;align-items:center;gap:6px;min-height:48px;color:var(--violet);font-weight:600;text-decoration:underline;text-underline-offset:4px}
-.fw-grid{display:grid;gap:16px;margin-top:8px}
-.fw-grid h4{font-family:var(--head);font-size:17px;margin:0 0 8px}
-.fw-grid ul{margin:0;padding-left:20px;color:var(--mute);font-size:16px}
-.fw-grid li{margin-bottom:8px}
-.fw-close{margin:8px 0 0;color:var(--mute);font-size:16px}
-@media (min-width:700px){.fw-grid{grid-template-columns:1fr 1fr;gap:28px}}
 
 /* tiles on wider screens */
 @media (min-width:640px){
@@ -411,3 +395,15 @@ details[open]>summary .plus{transform:rotate(45deg)}
   .ravine{display:flex;flex-direction:column}
   .ravine-tiles{flex:1}
 }
+
+/* tap affordance: icon ring pulses while closed, fills when open (no plus signs) */
+.ico,.tn{position:relative;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.ico:after,.tn:after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid var(--violet);opacity:0;pointer-events:none;animation:ring-pulse 2.6s ease-out infinite}
+.tn:after{inset:-6px}
+@keyframes ring-pulse{0%{transform:scale(.9);opacity:.55}70%,100%{transform:scale(1.14);opacity:0}}
+details[open]>summary .ico,details[open]>summary .tn{background:var(--violet);color:#07140D;border-color:var(--violet)}
+details[open]>summary .ico:after,details[open]>summary .tn:after{animation:none;opacity:.35;transform:none}
+.tn i{z-index:2}
+details[open]>summary .tn i{background:var(--bg);color:var(--violet)}
+.card summary:hover .ico{background:rgba(0,158,93,.3)}.tl summary:hover .tn{background:#0F2A1D}
+@media (prefers-reduced-motion:reduce){.ico:after,.tn:after{animation:none;opacity:.3;transform:none}}

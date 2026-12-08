@@ -285,9 +285,9 @@ summary:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-
 .sico{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:rgba(0,158,93,.16);color:var(--violet);margin-bottom:14px}
 .sico .ic{width:24px;height:24px}
 .stat .num{margin-bottom:8px}
-.stat-l{font-size:17px;color:var(--cream)}
-.sub{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:7px 14px;border-radius:999px;background:var(--violet);color:#07140D;font-family:var(--head);font-weight:800;font-size:17px}
-.sub .ic{width:20px;height:20px}
+.stat-l{font-size:16px;color:var(--cream)}
+.sub{display:flex;width:fit-content;max-width:100%;align-items:flex-start;line-height:1.25;gap:8px;margin:14px 0 0;padding:8px 14px;border-radius:20px;background:var(--violet);color:#07140D;font-family:var(--head);font-weight:800;font-size:17px}
+.sub .ic{width:20px;height:20px;margin-top:1px}
 .vis-line{margin:22px 0 4px;font-size:16.5px;color:var(--cream);max-width:760px}
 .notes summary{display:inline-flex;align-items:center;gap:6px;min-height:48px;color:var(--violet);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .chev{width:20px;height:20px;transition:transform .25s}

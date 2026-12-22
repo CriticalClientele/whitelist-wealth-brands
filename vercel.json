@@ -1,6 +1,9 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/book", "destination": "https://api.leadconnectorhq.com/widget/bookings/trybe-brand-partnerships", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",

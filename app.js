@@ -92,6 +92,8 @@ function qualify(a) {            /* a = plain object of answers; multi fields ar
     vf.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
     vf.setAttribute("allowfullscreen", "");
     $("vsl").innerHTML = ""; $("vsl").appendChild(vf);
+  } else {
+    $("vsl").hidden = true;   /* no video yet: hide the box instead of showing a placeholder */
   }
 
   /* ---- views ---- */

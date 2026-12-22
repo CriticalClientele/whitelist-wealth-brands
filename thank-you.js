@@ -2,7 +2,10 @@
 (function () {
   var C = window.PB_CONFIG || {};
   var url = (C.THANKYOU_VSL_URL || "").trim();
-  if (!url) return;
+  if (!url) {   /* no video yet: hide the box, its caption and the "watch this" line */
+    ["vsl", "vsl-cap", "vsl-ask"].forEach(function (id) { var el = document.getElementById(id); if (el) el.hidden = true; });
+    return;
+  }
   var box = document.getElementById("vsl");
   var f = document.createElement("iframe");
   f.src = url; f.title = "A short note from Austin McCoo";
